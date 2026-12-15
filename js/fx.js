@@ -1,11 +1,12 @@
-// Effekte: Polarlicht-Hintergrund, schwebende Motive, Takterkennung,
-// Lottie-Equalizer und Konfetti. Alles in den 10 Kartenfarben.
+// Effekte: Neon-Nebel-Hintergrund in Straßenfarben, schwebende Deutschrap-Motive
+// (Mikro, Boombox, Kassette, Sprühdose, Platte, Krone), Takterkennung, Lottie-Equalizer und Konfetti.
 (function () {
   const COLORS = window.RUSHIT_COLORS, KEYS = window.RUSHIT_COLOR_KEYS;
   const hex2rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
   const lerp = (a, b, t) => a + (b - a) * t;
-  // Kräftige, satte Farben für den Hintergrund (Leuchtfarbe jeder Kartenfamilie + extra knallige Töne)
-  const PALETTE = KEYS.map((k) => hex2rgb(COLORS[k].glow)).concat([[255, 30, 90], [0, 200, 255], [255, 210, 0], [140, 60, 255], [0, 230, 140], [255, 90, 20]]);
+  // Straßenfarben für den Hintergrund: Laternen-Bernstein, Korallenrot, Neon-Cyan, Nachtblau, Violett
+  // (wie Kartenrückseite und Hauptmenü). Nach dem Aufdecken übernimmt die Farbe der Karte.
+  const PALETTE = [[255, 177, 43], [255, 64, 88], [63, 215, 237], [30, 70, 200], [140, 60, 255], [255, 120, 40], [0, 160, 200], [200, 30, 80]];
 
   const state = {
     reduced: false,
@@ -106,18 +107,47 @@
   const pc = document.getElementById('particles');
   const pctx = pc.getContext('2d');
   const DPR = Math.min(2, window.devicePixelRatio || 1);
-  const MOTIF_KEYS = ['cherry', 'leaf', 'berries', 'flower', 'curl', 'note1', 'note2', 'note3', 'note1', 'note2'];
+  const MOTIF_KEYS = ['mic', 'boombox', 'cassette', 'spray', 'vinyl', 'crown', 'mic', 'spray'];
+  const INK = ['#ffb12b', '#ff4058', '#3fd7ed', '#f4f4f6'];
+  function rrect(x, y, w, h, r) { pctx.beginPath(); pctx.moveTo(x + r, y); pctx.arcTo(x + w, y, x + w, y + h, r); pctx.arcTo(x + w, y + h, x, y + h, r); pctx.arcTo(x, y + h, x, y, r); pctx.arcTo(x, y, x + w, y, r); pctx.closePath(); }
+  function drawMusicMotif(key, color) {
+    pctx.strokeStyle = color; pctx.fillStyle = color; pctx.lineWidth = 1.8; pctx.lineCap = 'round'; pctx.lineJoin = 'round';
+    if (key === 'mic') {            // Rap-Mikro mit Kabel
+      rrect(-6, -20, 12, 16, 6); pctx.fill();
+      pctx.beginPath(); pctx.moveTo(-9, -9); pctx.quadraticCurveTo(-9, 2, 0, 2); pctx.quadraticCurveTo(9, 2, 9, -9); pctx.stroke();
+      pctx.beginPath(); pctx.moveTo(0, 2); pctx.lineTo(0, 10); pctx.quadraticCurveTo(0, 18, 8, 18); pctx.stroke();
+    } else if (key === 'boombox') { // Ghettoblaster mit zwei Boxen
+      rrect(-20, -10, 40, 22, 3); pctx.stroke();
+      pctx.beginPath(); pctx.moveTo(-12, -10); pctx.lineTo(-9, -17); pctx.lineTo(9, -17); pctx.lineTo(12, -10); pctx.stroke();
+      for (const x of [-11, 11]) { pctx.beginPath(); pctx.arc(x, 2, 6, 0, Math.PI * 2); pctx.stroke(); pctx.beginPath(); pctx.arc(x, 2, 2, 0, Math.PI * 2); pctx.fill(); }
+      pctx.fillRect(-3, -6, 6, 3);
+    } else if (key === 'cassette') {
+      rrect(-18, -11, 36, 22, 2.5); pctx.stroke();
+      pctx.beginPath(); pctx.arc(-7, -2, 3, 0, Math.PI * 2); pctx.arc(7, -2, 3, 0, Math.PI * 2); pctx.fill();
+      pctx.beginPath(); pctx.moveTo(-11, 11); pctx.lineTo(-8, 5); pctx.lineTo(8, 5); pctx.lineTo(11, 11); pctx.stroke();
+    } else if (key === 'spray') {   // Sprühdose mit Farbnebel
+      rrect(-6, -10, 12, 26, 3); pctx.fill();
+      pctx.fillRect(-3, -15, 6, 5);
+      for (const [x, y, r] of [[9, -15, 1.6], [13, -18, 1.2], [13, -12, 1.1], [17, -15, 1], [16, -20, .8]]) { pctx.beginPath(); pctx.arc(x, y, r, 0, Math.PI * 2); pctx.fill(); }
+    } else if (key === 'vinyl') {
+      for (const r of [17, 12, 8]) { pctx.beginPath(); pctx.arc(0, 0, r, 0, Math.PI * 2); pctx.stroke(); }
+      pctx.beginPath(); pctx.arc(0, 0, 3, 0, Math.PI * 2); pctx.fill();
+    } else {                        // Krone
+      pctx.beginPath(); pctx.moveTo(-14, 8); pctx.lineTo(-16, -8); pctx.lineTo(-7, -1); pctx.lineTo(0, -12); pctx.lineTo(7, -1); pctx.lineTo(16, -8); pctx.lineTo(14, 8); pctx.closePath(); pctx.stroke();
+      pctx.beginPath(); pctx.arc(0, -15, 1.8, 0, Math.PI * 2); pctx.fill();
+    }
+  }
   let parts = [];
   function sizeParticles() { pc.width = innerWidth * DPR; pc.height = innerHeight * DPR; }
   function spawn(anywhere) {
     const key = MOTIF_KEYS[Math.floor(Math.random() * MOTIF_KEYS.length)];
     const isDot = Math.random() < 0.25;
     return {
-      key, isDot,
+      key, isDot, color: INK[Math.floor(Math.random() * INK.length)],
       x: Math.random() * innerWidth,
       y: anywhere ? Math.random() * innerHeight : innerHeight + 40,
       vx: (Math.random() - 0.5) * 18, vy: -(18 + Math.random() * 34),
-      rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 1.6,
+      rot: Math.random() * 6.28, vr: 0.6 + Math.random() * 1.2,
       s: isDot ? 2 + Math.random() * 3 : 0.55 + Math.random() * 0.6,
       tw: Math.random() * 6.28, life: 0
     };
@@ -128,6 +158,12 @@
   }
   function drawParticles(dt) {
     const want = targetCount();
+    if (!want) {
+      parts = [];
+      pctx.setTransform(1, 0, 0, 1, 0, 0);
+      pctx.clearRect(0, 0, pc.width, pc.height);
+      return;
+    }
     while (parts.length < want) parts.push(spawn(parts.length < want / 2 && state.t < 1));
     pctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     pctx.clearRect(0, 0, innerWidth, innerHeight);
@@ -144,15 +180,13 @@
       pctx.globalAlpha = fadeIn * (p.isDot ? twinkle : 0.55 + 0.35 * twinkle);
       if (p.isDot) {
         const r = p.s * (1 + state.pulse * 0.5);
-        pctx.fillStyle = '#f2b632';
+        pctx.fillStyle = p.color;
         pctx.beginPath(); pctx.arc(p.x, p.y, r, 0, 6.283); pctx.fill();
         pctx.globalAlpha *= 0.35; pctx.beginPath(); pctx.arc(p.x, p.y, r * 2.6, 0, 6.283); pctx.fill();
       } else {
-        const img = window.Chochloma.motifs[p.key];
-        if (!img.complete || !img.naturalWidth) continue;
         const sc = p.s * (1 + state.pulse * 0.12);
-        pctx.save(); pctx.translate(p.x, p.y); pctx.rotate(p.rot); pctx.scale(sc, sc);
-        pctx.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
+        pctx.save(); pctx.translate(p.x, p.y); pctx.rotate(Math.sin(p.rot) * 0.45); // nur wippen, damit Mikro & Co. nicht kopfüber fliegen pctx.scale(sc, sc);
+        drawMusicMotif(p.key, p.color);
         pctx.restore();
       }
     }
@@ -258,7 +292,7 @@
       // Emoji-Bilder passend zur Pixeldichte erzeugen (sonst klein/unscharf); flach fallen lassen,
       // das 3D-Kippen verzerrt Emojis auf Handys stark.
       if (window.confetti.shapeFromText && emojiDpr !== fDpr) {
-        emojiShapes = ['🍒', '🍃', '🫐', '✨'].map((text) => window.confetti.shapeFromText({ text, scalar: 2.2 * fDpr }));
+        emojiShapes = ['🎤', '🔥', '💯', '👑'].map((text) => window.confetti.shapeFromText({ text, scalar: 2.2 * fDpr }));
         emojiDpr = fDpr;
       }
       if (emojiShapes) shoot({ shapes: emojiShapes, scalar: 2.2, particleCount: Math.round(26 * (coarse ? 0.7 : 1)), spread: 120, startVelocity: 38, origin: { y: 0.45 }, flat: true });

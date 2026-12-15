@@ -21,7 +21,12 @@ button { font: inherit; color: inherit; }
 #beatGlow { position: fixed; inset: -10%; z-index: 1; pointer-events: none; opacity: 0;
   background: radial-gradient(circle at 50% 45%, rgba(255,255,255,.18), transparent 55%); will-change: transform, opacity; }
 
-.chochloma-bg { background-color: #07070a; background-image: var(--chochloma); background-size: 150px 150px; }
+.chochloma-bg {
+  background-color: #07070a;
+  background-image: repeating-linear-gradient(135deg, transparent 0 46px, rgba(63,215,237,.12) 47px 48px, transparent 49px 96px),
+    repeating-linear-gradient(45deg, transparent 0 94px, rgba(255,177,43,.12) 95px 96px);
+  background-size: 150px 150px;
+}
 
 /* Eigenes Deutschrap-Artwork: Hauptmenü und sämtliche verdeckten Karten. */
 body:has(#screenStart.active) .bg-pattern {
@@ -32,6 +37,20 @@ body:has(#screenStart.active) .bg-pattern {
   opacity: 1;
   -webkit-mask-image: none;
   mask-image: none;
+}
+body:has(#screenStart.active) .bg-pattern::after {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 0% 60%, rgba(255,64,88,.23), transparent 48%),
+    radial-gradient(ellipse at 100% 35%, rgba(63,215,237,.25), transparent 48%);
+  animation: menuNeon 7s ease-in-out infinite alternate;
+}
+@keyframes menuNeon {
+  from { opacity: .35; transform: translateY(-2%); }
+  to { opacity: .85; transform: translateY(2%); }
+}
+body.reduced:has(#screenStart.active) .bg-pattern::after { animation: none; opacity: .35; }
+@media (prefers-reduced-motion: reduce) {
+  body:has(#screenStart.active) .bg-pattern::after { animation: none; opacity: .35; }
 }
 
 /* ================= Bildschirme ================= */
@@ -277,7 +296,7 @@ body.reduced .tl-slot, body.reduced .timeline.placing .tl-slot { animation: none
 .logo svg { width: 100%; height: auto; display: block; overflow: visible; }
 .logo #word text { transform-box: fill-box; transform-origin: 50% 100%; }
 
-/* ================= Disco-Ebenen ================= */
+/* ================= Straßen-Bühne (Lichter, Skyline, Graffiti) ================= */
 #disco { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; mix-blend-mode: screen; }
 #strobe { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0; background: #fff; will-change: opacity; }
 
