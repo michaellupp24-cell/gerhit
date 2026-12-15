@@ -6,6 +6,6 @@ Ein Handy liegt in der Mitte, ein Deutschrap-Song läuft, alle raten Titel, Inte
 - 30-Sekunden-Hörproben werden live von Apple gestreamt, ohne Konto und ohne Download
 - Läuft als Web-App im Browser und lässt sich auf den Startbildschirm legen
 
-**Spielen:** https://michaellupp24-cell.github.io/germanhit/
+**Spielen:** https://michaellupp24-cell.github.io/gerhit/
 
 Basiert auf RUSHIT.
