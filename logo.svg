@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" role="img" aria-label="GERMAN HIT">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bowlby+One&amp;family=Rubik:wght@800&amp;display=swap');
+    .L { font-family: 'Bowlby One', 'Arial Black', sans-serif; font-size: 124px; text-anchor: middle; }
+    .sub { font-family: 'Rubik', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: 6px; text-anchor: middle; }
+  </style>
+  <defs>
+    <!-- Neon-Füllung: Türkis oben, Blau, Pink unten -->
+    <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b8fbff"/>
+      <stop offset=".28" stop-color="#3ee8ff"/>
+      <stop offset=".58" stop-color="#4a6bff"/>
+      <stop offset="1" stop-color="#ff2bd6"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".85"/>
+      <stop offset=".42" stop-color="#fff" stop-opacity=".1"/>
+      <stop offset=".43" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bolt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff7a8"/>
+      <stop offset=".45" stop-color="#ffd21f"/>
+      <stop offset="1" stop-color="#ff6a00"/>
+    </linearGradient>
+    <linearGradient id="subBg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff2bd6"/>
+      <stop offset="1" stop-color="#7a3cff"/>
+    </linearGradient>
+    <radialGradient id="cherry" cx=".35" cy=".3" r=".75">
+      <stop offset="0" stop-color="#ff7a7a"/><stop offset=".55" stop-color="#e0182d"/><stop offset="1" stop-color="#7a0010"/>
+    </radialGradient>
+    <filter id="glow" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <!-- Buchstaben einmal definieren, mehrfach verwenden -->
+    <g id="word">
+      <text class="L" x="116" y="270">G</text>
+      <text class="L" x="212" y="270">E</text>
+      <text class="L" x="308" y="270">R</text>
+      <text class="L" x="404" y="270">M</text>
+      <text class="L" x="500" y="270">A</text>
+      <text class="L" x="596" y="270">N</text>
+      <text class="L" x="732" y="270">H</text>
+      <text class="L" x="808" y="270">I</text>
+      <text class="L" x="884" y="270">T</text>
+    </g>
+    <clipPath id="wordClip"><use href="#word"/></clipPath>
+    <path id="boltShape" d="M612 92 L520 238 L578 238 L536 372 L668 196 L604 196 L652 92 Z"/>
+  </defs>
+
+  <g transform="rotate(-4 500 230) skewX(-6)">
+    <!-- Farbspritzer hinter dem Schriftzug -->
+    <g opacity=".9" filter="url(#soft)">
+      <ellipse cx="300" cy="210" rx="250" ry="120" fill="#ff2bd6" opacity=".35"/>
+      <ellipse cx="700" cy="240" rx="270" ry="120" fill="#22d3ff" opacity=".35"/>
+      <circle cx="120" cy="90" r="18" fill="#ff2bd6" opacity=".6"/>
+      <circle cx="930" cy="360" r="22" fill="#22d3ff" opacity=".6"/>
+      <circle cx="880" cy="80" r="10" fill="#ffd21f" opacity=".8"/>
+    </g>
+
+    <!-- Leuchten -->
+    <use href="#word" fill="#ff2bd6" filter="url(#glow)" opacity=".75" transform="translate(6 10)"/>
+    <use href="#word" fill="#22d3ff" filter="url(#glow)" opacity=".55" transform="translate(-6 -6)"/>
+
+    <!-- 3D-Tiefe: mehrere dunkle Ebenen nach rechts unten -->
+    <g fill="#2a0a52" stroke="#12002a" stroke-width="26" stroke-linejoin="round" paint-order="stroke">
+      <use href="#word" transform="translate(14 16)"/>
+      <use href="#word" transform="translate(10 12)"/>
+      <use href="#word" transform="translate(6 8)"/>
+    </g>
+    <!-- Kontur: dunkel, dann heller Neonrand -->
+    <use href="#word" fill="none" stroke="#12002a" stroke-width="26" stroke-linejoin="round"/>
+    <use href="#word" fill="none" stroke="#ffffff" stroke-width="9" stroke-linejoin="round"/>
+    <!-- Füllung + Glanz -->
+    <use href="#word" fill="url(#fill)"/>
+    <rect x="0" y="60" width="1000" height="260" fill="url(#gloss)" clip-path="url(#wordClip)"/>
+
+    <!-- Blitz zwischen GERMAN und HIT -->
+    <g id="boltWrap"><g transform="translate(666 214) scale(.36) rotate(12) translate(-594 -232)">
+    <use href="#boltShape" fill="#ff6a00" filter="url(#glow)" opacity=".9"/>
+    <use href="#boltShape" fill="#12002a" stroke="#12002a" stroke-width="22" stroke-linejoin="round" transform="translate(6 8)"/>
+    <use href="#boltShape" fill="url(#bolt)" stroke="#12002a" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M612 92 L520 238 L548 238 L626 108 Z" fill="#fff" opacity=".55"/>
+    </g></g>
+
+    <!-- Kirschen links oben am R -->
+    <g transform="translate(58 70) rotate(-18)">
+      <path d="M38 -40 Q30 -14 16 8 M38 -40 Q50 -12 58 10" stroke="#2f8f3a" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M38 -40 C55 -62 85 -60 96 -44 C78 -36 56 -36 38 -40Z" fill="#2aa9c9" stroke="#0f5f78" stroke-width="3"/>
+      <circle cx="16" cy="22" r="22" fill="url(#cherry)" stroke="#12002a" stroke-width="4"/>
+      <circle cx="60" cy="26" r="20" fill="url(#cherry)" stroke="#12002a" stroke-width="4"/>
+      <ellipse cx="8" cy="12" rx="6" ry="4" fill="#fff" opacity=".8"/>
+      <ellipse cx="53" cy="17" rx="5" ry="3.5" fill="#fff" opacity=".8"/>
+    </g>
+
+    <!-- Funken & Noten -->
+    <g fill="#ffd21f">
+      <path d="M940 150 l6 18 18 6 -18 6 -6 18 -6 -18 -18 -6 18 -6z"/>
+      <path d="M200 380 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4z"/>
+      <path d="M760 70 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4z" fill="#fff"/>
+      <circle cx="980" cy="230" r="5"/><circle cx="40" cy="260" r="6" fill="#22d3ff"/><circle cx="470" cy="60" r="5" fill="#ff2bd6"/>
+    </g>
+    <text x="965" y="120" font-size="54" fill="#22d3ff" stroke="#12002a" stroke-width="4" paint-order="stroke" font-family="Arial, sans-serif" font-weight="bold">♪</text>
+    <text x="20" y="345" font-size="46" fill="#ff2bd6" stroke="#12002a" stroke-width="4" paint-order="stroke" font-family="Arial, sans-serif" font-weight="bold">♫</text>
+
+    <!-- Untertitel-Band -->
+    <g transform="translate(500 395)">
+      <path d="M-250 -30 L250 -30 L232 0 L250 30 L-250 30 L-232 0 Z" fill="#12002a" transform="translate(6 7)"/>
+      <path d="M-250 -30 L250 -30 L232 0 L250 30 L-250 30 L-232 0 Z" fill="url(#subBg)" stroke="#12002a" stroke-width="6" stroke-linejoin="round"/>
+      <text class="sub" y="12" fill="#fff" stroke="#12002a" stroke-width="5" paint-order="stroke">DEUTSCHRAP</text>
+    </g>
+  </g>
+</svg>

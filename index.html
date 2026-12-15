@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <!-- YouTube verlangt die Absender-Adresse, sonst "Fehler bei der Konfiguration des Videoplayers" -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>GERMAN HIT</title>
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="GERMAN HIT – das Musik-Ratespiel mit Deutschrap-Hits">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GERMAN HIT">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=PT+Serif:wght@700&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=47">
+</head>
+<body>
+  <!-- Hintergrund: Polarlicht + schwebende Motive (Canvas) -->
+  <canvas id="aurora" aria-hidden="true"></canvas>
+  <!-- Volkskunst-Muster: liegt fest über dem ganzen Fenster, auf allen Bildschirmen -->
+  <div class="bg-pattern chochloma-bg" aria-hidden="true"></div>
+  <canvas id="disco" aria-hidden="true"></canvas>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div id="beatGlow" aria-hidden="true"></div>
+  <div id="strobe" aria-hidden="true"></div>
+
+  <!-- ===== Startbildschirm ===== -->
+  <section id="screenStart" class="screen active">
+    <button id="btnPremium" class="btn btn-icon premium-btn" aria-label="Premium" aria-haspopup="dialog">👑</button>
+    <button id="btnHow" class="btn btn-icon how-btn" aria-label="So geht’s" aria-haspopup="dialog">?</button>
+    <h1 class="logo" id="logo" aria-label="GERMAN HIT – Deutschrap"></h1>
+    <p class="tagline">Das Musik-Ratespiel</p>
+    <div class="start-deck" aria-hidden="true">
+      <div class="mini-card back"></div><div class="mini-card back"></div><div class="mini-card back"></div>
+    </div>
+    <button id="btnStart" class="btn btn-big glow-gold">Spiel starten</button>
+    <button id="btnOnline" class="btn btn-online" aria-haspopup="dialog">🌐 Online spielen</button>
+    <div class="source-pick" role="radiogroup" aria-label="Musik abspielen über">
+      <span class="sp-label">Musik über</span>
+      <div class="sp-options">
+        <button data-src="apple" role="radio"><span class="sp-ico am">♫</span>Apple Music</button>
+        <button data-src="youtube" role="radio"><span class="sp-ico yt">▶</span>YouTube</button>
+      </div>
+    </div>
+    <button id="btnApple" class="btn btn-apple">
+      <span class="am-icon" aria-hidden="true">♫</span>
+      <span class="am-text"><small id="appleSmall">Ganze Lieder hören</small><b id="appleLabel">Mit Apple Music verbinden</b></span>
+    </button>
+    <div class="start-row">
+      <button id="btnDecks" class="btn btn-ghost btn-small" aria-haspopup="dialog">🃏 Meine Decks</button>
+      <button id="btnSettings" class="btn btn-ghost btn-small">⚙️ Einstellungen</button>
+    </div>
+  </section>
+
+  <!-- ===== Spieler eintragen ===== -->
+  <section id="screenPlayers" class="screen">
+    <header class="topbar">
+      <button id="btnPlayersBack" class="btn btn-icon" aria-label="Zurück">←</button>
+      <div class="counter">Wer spielt mit?</div>
+      <span style="width:46px"></span>
+    </header>
+    <div class="lobby-tabs" role="tablist" aria-label="Spiel einrichten">
+      <button id="tabPlayers" class="on" role="tab" aria-selected="true" aria-controls="panelPlayers" data-tab="players">Spieler</button>
+      <button id="tabYears" role="tab" aria-selected="false" aria-controls="panelYears" data-tab="years"><span>Jahre</span><small id="yrTabBadge"></small></button>
+    </div>
+    <div class="lobby-panel" id="panelPlayers" role="tabpanel" aria-labelledby="tabPlayers">
+    <p class="players-info">Jeder bekommt ein zufälliges Startjahr. Wer zuerst <b>10</b> Lieder richtig in seine Zeitleiste einordnet, gewinnt!</p>
+    <!-- Online-Lobby (Host): Code + beigetretene Spieler -->
+    <div class="online-lobby" id="onlineBox" hidden>
+      <div class="ol-code"><small id="olCodeLbl">Lobby-Code</small><b id="olCode"></b><button id="btnOlShare" class="btn btn-small btn-ghost">Teilen</button></div>
+      <ul class="on-list" id="olList"></ul>
+      <p class="ls-hint" id="olHint"></p>
+    </div>
+    <div class="player-list" id="playerList"></div>
+    <button id="btnAddPlayer" class="btn btn-ghost btn-small">＋ Spieler hinzufügen</button>
+
+    <div class="lobby-settings" id="goalSettings">
+      <div class="ls-head"><span>🏆 Bis wie viele Lieder?</span></div>
+      <div class="think-options goal-options" id="goalOptions" role="radiogroup" aria-label="Bis wie viele Lieder?">
+        <button data-v="5" role="radio">5</button>
+        <button data-v="10" role="radio">10</button>
+        <button data-v="15" role="radio">15</button>
+      </div>
+    </div>
+
+    <div class="lobby-settings" id="thinkSettings">
+      <div class="ls-head">
+        <span>⏱ Bedenkzeit pro Lied</span>
+        <span class="ls-badge" id="thinkBadge">nur mit Apple Music</span>
+      </div>
+      <div class="think-options" id="thinkOptions" role="radiogroup" aria-label="Bedenkzeit">
+        <button data-v="15" role="radio">15 s</button>
+        <button data-v="30" role="radio">30 s</button>
+        <button data-v="60" role="radio">1 min</button>
+        <button data-v="inf" role="radio" class="inf" aria-label="Unendlich">∞</button>
+      </div>
+      <p class="ls-hint" id="thinkHint"></p>
+    </div>
+    </div>
+    <div class="lobby-panel" id="panelYears" role="tabpanel" aria-labelledby="tabYears" hidden>
+      <div class="lobby-settings" id="deckPick">
+        <div class="ls-head"><span id="deckPickHead">🃏 Kartendeck</span></div>
+        <div class="deck-list" id="deckPickList" role="radiogroup"></div>
+        <p class="ls-hint" id="deckPickHint"></p>
+      </div>
+      <div class="year-box" id="yearBox">
+        <p>Aus welchen Jahren sollen die Lieder sein?</p>
+        <div class="yr-slider">
+          <div class="yr-track" id="yrTrack">
+            <div class="yr-fill" id="yrFill"></div>
+            <div class="yr-thumb" id="yrFrom" role="slider" tabindex="0" aria-label="Frühestes Jahr"></div>
+            <div class="yr-thumb" id="yrTo" role="slider" tabindex="0" aria-label="Spätestes Jahr"></div>
+          </div>
+        </div>
+        <div class="yr-values">
+          <div><small>Von</small><div class="yr-num" id="yrFromNum" role="img"></div></div>
+          <div><small>Bis</small><div class="yr-num" id="yrToNum" role="img"></div></div>
+        </div>
+        <p class="yr-count" id="yrCount" aria-live="polite"></p>
+        <p class="yr-deck-note" id="yrDeckNote" hidden></p>
+      </div>
+      <div class="lobby-settings" id="ytApple" hidden>
+        <div class="ls-head">Lieder ohne Video über Apple einbinden?</div>
+        <div class="think-options" role="radiogroup" aria-label="Lieder ohne Video über Apple einbinden">
+          <button data-v="1" role="radio">Ja</button>
+          <button data-v="0" role="radio">Nein</button>
+        </div>
+        <p class="ls-hint">Diese Lieder laufen als 30-Sekunden-Hörprobe.</p>
+      </div>
+      <div class="lobby-settings" id="ytMiddle" hidden>
+        <div class="ls-head">Anfang überspringen?</div>
+        <div class="think-options" role="radiogroup" aria-label="Anfang überspringen">
+          <button data-v="1" role="radio">Ja</button>
+          <button data-v="0" role="radio">Nein</button>
+        </div>
+        <p class="ls-hint">Bei Ja startet das Video dort, wo die Apple-Music-Hörprobe beginnt.</p>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <button id="btnGo" class="btn btn-big glow-gold">Los geht's</button>
+  </section>
+
+  <!-- ===== Spielbildschirm ===== -->
+  <section id="screenGame" class="screen">
+    <header class="topbar">
+      <button id="btnHome" class="btn btn-icon" aria-label="Zum Start">✕</button>
+      <div class="turn" id="turn"><span class="dot"></span><span id="turnName">…</span></div>
+      <button id="btnSettings2" class="btn btn-icon" aria-label="Einstellungen">⚙️</button>
+    </header>
+    <div class="scoreboard" id="scoreboard"></div>
+
+    <div class="stage">
+      <!-- Stapel -->
+      <div class="deck" id="deck" role="button" tabindex="0" aria-label="Karte ziehen"></div>
+      
+      <!-- Aktive Karte -->
+      <div class="active-wrap" id="activeWrap">
+        <div class="card-glow" id="cardGlow" aria-hidden="true"></div>
+        <div class="card big" id="activeCard">
+          <div class="card-inner" id="cardInner">
+            <div class="face back">
+              <div class="panel chochloma-bg">
+                <div class="qmark-wrap">
+                  <svg class="ring" id="ring" viewBox="0 0 220 220" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop id="rg1" offset="0%" stop-color="#f58a8a"/>
+                        <stop id="rg2" offset="50%" stop-color="#fdeaa2"/>
+                        <stop id="rg3" offset="100%" stop-color="#8fd3f7"/>
+                      </linearGradient>
+                    </defs>
+                    <circle class="ring-track" cx="110" cy="110" r="96"/>
+                    <circle class="ring-bar" id="ringBar" cx="110" cy="110" r="96" transform="rotate(-90 110 110)"/>
+                  </svg>
+                  <span class="qmark" id="qmark">?</span>
+                  <span class="expired-label">⏱<b>Abgelaufen</b></span>
+                  <span class="broken-label">⚠<b>Fehler</b></span>
+                </div>
+              </div>
+            </div>
+            <div class="face front" id="cardFront">
+              <div class="panel" id="frontPanel">
+                <div class="f-title" id="fTitle"></div>
+                <div class="f-year" id="fYear"></div>
+                <div class="f-artist" id="fArtist"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- YouTube-Player: sichtbar, solange ein YouTube-Lied läuft -->
+        <div class="yt-box" id="ytBox"><div id="ytPlayer"></div></div>
+        <div class="countdown" id="countdown" aria-live="polite"></div>
+        <div class="result" id="result" aria-live="polite"></div>
+      </div>
+
+      <div class="eq" id="eq" aria-hidden="true"></div>
+      <div class="time" id="time">0:00 / 0:30</div>
+
+      <div class="timeline-wrap" id="timelineWrap">
+        <p class="tl-label" id="tlLabel"></p>
+        <div class="timeline" id="timeline"></div>
+      </div>
+      <div class="reveal-row">
+        <a class="apple-link" id="appleLink" href="#" target="_blank" rel="noopener" hidden>
+          <span class="apple-note">♫</span><span><small>Anhören auf</small><b>Apple Music</b></span>
+        </a>
+      </div>
+    </div>
+
+    <footer class="controls">
+      <div class="row" id="rowPlaying">
+        <button id="btnPause" class="btn glow-blue">⏸ Pause</button>
+        <button id="btnReplay" class="btn glow-green">↺ Nochmal</button>
+      </div>
+      <button id="btnReveal" class="btn btn-big glow-red">Aufdecken</button>
+
+      <button id="btnNext" class="btn btn-big glow-gold">Weiter</button>
+      <button id="btnSkip" class="btn btn-big glow-gold">Nächste Karte</button>
+      <!-- Online: wer nicht dran ist, schaut zu -->
+      <p class="spec-info" id="specInfo"></p>
+      <button id="btnTapSound" class="btn glow-blue" hidden>🔊 Tippen für Ton</button>
+    </footer>
+    <!-- Premium: Lied bewerten. 👍 = kommt ins Deck "Gefällt mir" -->
+    <div class="vote-bar" id="voteBar" role="group" hidden>
+      <button id="btnVoteUp" class="vote-btn" aria-pressed="false">👍</button>
+      <button id="btnVoteDown" class="vote-btn" aria-pressed="false">👎</button>
+    </div>
+  </section>
+
+  <!-- ===== Ende ===== -->
+  <section id="screenEnd" class="screen">
+    <div class="trophy" id="trophy" aria-hidden="true">🏆</div>
+    <h2 class="end-title" id="endTitle">Стоп!<br><small>Der Stapel ist leer</small></h2>
+    <p class="end-text" id="endText"></p>
+    <ol class="ranking" id="ranking"></ol>
+    <button id="btnReshuffle" class="btn btn-big glow-gold">Neu mischen</button>
+    <p class="spec-info" id="endWait"></p>
+    <button id="btnEndHome" class="btn btn-ghost">Zum Start</button>
+  </section>
+
+  <!-- ===== Spiel beenden? ===== -->
+  <div class="modal" id="confirmModal" hidden>
+    <div class="modal-box">
+      <div class="modal-emoji">🛑</div>
+      <p>Spiel wirklich beenden?</p>
+      <small>Der aktuelle Spielstand geht verloren.</small>
+      <button id="btnQuitYes" class="btn btn-big glow-red">Ja, beenden</button>
+      <button id="btnQuitNo" class="btn glow-green">Weiterspielen</button>
+    </div>
+  </div>
+
+  <!-- ===== YouTube-Warnung ===== -->
+  <div class="modal" id="ytModal" hidden>
+    <div class="modal-box yt-warn">
+      <div class="modal-emoji">⚠️</div>
+      <h3>Achtung</h3>
+      <small>Bei YouTube muss <b>ein anderer Spieler für dich das Handy halten</b>, denn dort werden der Interpret und der Song angezeigt.</small>
+      <div class="yt-steps">📱 ➜ 🙈 ➜ 🎶</div>
+      <button id="btnYtOk" class="btn btn-big glow-red">Verstanden – YouTube nutzen</button>
+      <button id="btnYtCancel" class="btn glow-blue">Lieber Apple Music</button>
+    </div>
+  </div>
+
+  <!-- ===== Premium: was ist eingebunden? ===== -->
+  <!-- ===== Online spielen: Lobby erstellen oder mit Code beitreten ===== -->
+  <div class="modal" id="onlineModal" role="dialog" aria-modal="true" aria-labelledby="onTitle" hidden>
+    <div class="modal-box online-box">
+      <h3 id="onTitle">🌐 Online spielen</h3>
+      <div id="onStart">
+        <label class="on-label" id="onNameLbl" for="onName">Dein Name</label>
+        <input id="onName" class="deck-input" maxlength="16" autocomplete="nickname">
+        <button id="btnOnCreate" class="btn glow-gold">Lobby erstellen</button>
+        <div class="on-or"><span id="onOr">oder</span></div>
+        <input id="onCode" class="deck-input on-code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE" aria-label="Code">
+        <button id="btnOnJoin" class="btn glow-blue">Beitreten</button>
+      </div>
+      <div id="onWait" hidden>
+        <p class="ol-code"><small id="onWaitLbl">Lobby-Code</small><b id="onWaitCode"></b></p>
+        <ul class="on-list" id="onWaitList"></ul>
+        <p class="ls-hint" id="onWaitText"></p>
+      </div>
+      <p class="on-status" id="onStatus" aria-live="polite"></p>
+      <button id="btnOnClose" class="btn btn-ghost btn-small">Schließen</button>
+    </div>
+  </div>
+
+  <!-- ===== Hauptmenü: Meine Decks (Premium) ===== -->
+  <div class="modal" id="decksModal" role="dialog" aria-modal="true" aria-labelledby="decksTitle" hidden>
+    <div class="modal-box deck-box">
+      <h3 id="decksTitle">🃏 Meine Decks</h3>
+      <p id="deckIntro"></p>
+      <div class="deck-list" id="deckManageList"></div>
+      <button id="btnNewDeck" class="btn btn-small glow-gold"></button>
+      <p class="ls-hint" id="deckHint"></p>
+      <p class="ls-hint" id="deckLikedHint"></p>
+      <button id="btnDecksClose" class="btn glow-gold">Fertig</button>
+    </div>
+  </div>
+
+  <!-- ===== Eigenes Deck (Premium): nur Karten, keine Musik ===== -->
+  <div class="modal" id="deckModal" role="dialog" aria-modal="true" aria-labelledby="deckEditTitle" hidden>
+    <div class="modal-box deck-editor">
+      <h3 id="deckEditTitle"></h3>
+      <input id="deckName" class="deck-input" maxlength="30" autocomplete="off">
+      <input id="deckSearch" class="deck-input" type="search" autocomplete="off">
+      <div class="deck-chips" id="deckChips"></div>
+      <div class="deck-tools">
+        <button id="deckSelAll" class="btn btn-small btn-ghost"></button>
+        <button id="deckSelNone" class="btn btn-small btn-ghost"></button>
+        <span id="deckCount" aria-live="polite"></span>
+      </div>
+      <ul class="deck-cards" id="deckCards"></ul>
+      <small id="deckNoMusic"></small>
+      <small class="deck-min" id="deckMin"></small>
+      <div class="deck-actions">
+        <button id="deckCancel" class="btn btn-small btn-ghost"></button>
+        <button id="deckSave" class="btn btn-small glow-gold"></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="premiumModal" role="dialog" aria-modal="true" aria-labelledby="premiumTitle" hidden>
+    <div class="modal-box">
+      <h3 id="premiumTitle">👑 Premium</h3>
+      <div class="pr-row" id="prRushit">
+        <div class="pr-head"><b>GERMAN HIT Premium</b><span class="pr-state" id="prRushitState"></span></div>
+        <p id="prRushitDesc"></p>
+        <button id="btnBuy" class="btn btn-small glow-gold"></button>
+        <button id="btnRestore" class="btn btn-small btn-ghost"></button>
+      </div>
+      <div class="pr-row" id="prApple">
+        <div class="pr-head"><b>Apple Music</b><span class="pr-state" id="prAppleState"></span></div>
+        <button id="btnPrApple" class="btn btn-small glow-red"></button>
+      </div>
+      <button id="btnPremiumClose" class="btn glow-gold">OK</button>
+    </div>
+  </div>
+
+  <!-- ===== Apple-Music-Info ===== -->
+  <div class="modal" id="appleModal" hidden>
+    <div class="modal-box">
+      <div class="modal-emoji am-big">♫</div>
+      <h3 id="appleModalTitle">Apple Music</h3>
+      <small id="appleModalText"></small>
+      <button id="btnAppleModalAction" class="btn glow-red" hidden></button>
+      <button id="btnAppleModalClose" class="btn glow-gold">OK</button>
+    </div>
+  </div>
+
+  <!-- ===== Spielregeln in Bildern ===== -->
+  <div class="modal" id="howModal" role="dialog" aria-modal="true" aria-labelledby="howTitle" hidden>
+    <div class="modal-box">
+      <h3 id="howTitle">So geht’s</h3>
+      <ol class="how-list">
+        <li>
+          <div class="how-pic" aria-hidden="true">
+            <span class="how-deck"><i class="how-card back"></i><i class="how-card back"></i><i class="how-card back"></i></span><span class="how-emo">👆</span>
+          </div>
+          <p id="how1"></p>
+        </li>
+        <li>
+          <div class="how-pic" aria-hidden="true">
+            <span class="how-emo">🎶</span><i class="how-card back"><b>?</b></i><span class="how-eq"><i></i><i></i><i></i><i></i></span>
+          </div>
+          <p id="how2"></p>
+        </li>
+        <li>
+          <div class="how-pic" aria-hidden="true">
+            <i class="how-card blue"><b>1985</b></i><span class="how-slot">＋</span><i class="how-card gold"><b>2004</b></i><span class="how-slot on">＋</span>
+          </div>
+          <p id="how3"></p>
+        </li>
+        <li>
+          <div class="how-pic" aria-hidden="true">
+            <i class="how-card green ok"><b>1997</b></i><i class="how-card red bad"><b>2015</b></i>
+          </div>
+          <p id="how4"></p>
+        </li>
+        <li>
+          <div class="how-pic" aria-hidden="true">
+            <span class="how-fan"><i class="how-card blue"></i><i class="how-card green"></i><i class="how-card gold"></i></span><span class="how-emo">🏆</span>
+          </div>
+          <p id="how5"></p>
+        </li>
+      </ol>
+      <button id="btnHowClose" class="btn glow-gold">OK</button>
+    </div>
+  </div>
+
+  <!-- ===== Einstellungen ===== -->
+  <div class="modal" id="settingsModal" hidden>
+    <div class="modal-box">
+      <h3>Einstellungen</h3>
+      <label class="switch-row">
+        <span id="lblReduced">Weniger Animationen</span>
+        <input type="checkbox" id="optReduced">
+        <span class="switch" aria-hidden="true"></span>
+      </label>
+      <label class="switch-row">
+        <span id="lblSound">Button-Töne</span>
+        <input type="checkbox" id="optSound">
+        <span class="switch" aria-hidden="true"></span>
+      </label>
+      <div class="lang-head" id="lblLang">Sprache</div>
+      <div class="lang-options" id="langOptions" role="radiogroup" aria-labelledby="lblLang"></div>
+      <button id="btnSettingsClose" class="btn glow-gold">Fertig</button>
+    </div>
+  </div>
+
+  <audio id="audio" preload="auto" playsinline></audio>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie_light.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="js/config.js?v=46"></script>
+  <script src="js/songs.js?v=46"></script>
+  <script src="js/i18n.js?v=46"></script>
+  <script src="js/colors.js?v=46"></script>
+  <script src="js/chochloma.js?v=46"></script>
+  <script src="js/music.js?v=46"></script>
+  <script src="js/fx.js?v=46"></script>
+  <script src="js/disco.js?v=46"></script>
+  <script src="js/years.js?v=46"></script>
+  <script src="js/store.js?v=46"></script>
+  <script src="js/decks.js?v=46"></script>
+  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="js/online.js?v=46"></script>
+  <script src="js/app.js?v=46"></script>
+  <script src="js/plop.js?v=46"></script>
+</body>
+</html>

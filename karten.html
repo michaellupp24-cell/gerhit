@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GERMAN HIT – Alle Karten</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=PT+Serif:wght@700&family=Rubik:wght@500;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f4f1ea; font-family: 'Rubik', sans-serif; color: #222; }
+    header { padding: 20px 24px 6px; }
+    h1 { margin: 0 0 4px; font-size: 1.6rem; }
+    header p { margin: 0 0 6px; color: #555; }
+    .legend { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: .85rem; }
+    .legend i { width: 14px; height: 14px; border-radius: 50%; background: #ff2d55; display: inline-block; }
+    .filters { margin: 10px 0 0; display: flex; gap: 10px; flex-wrap: wrap; }
+    .filters button { font: 700 .9rem 'Rubik'; border: 2px solid #222; background: #fff; border-radius: 99px; padding: 6px 14px; cursor: pointer; }
+    .filters button.on { background: #222; color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, 132px); gap: 18px; padding: 18px 24px 40px; }
+    .card { position: relative; width: 146px; height: 204px; background: #fff; border-radius: 10px; padding: 7px; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+    .panel { height: 100%; border-radius: 7px; background: linear-gradient(180deg, var(--l), var(--d)); display: flex; flex-direction: column;
+      align-items: center; justify-content: space-between; text-align: center; padding: 10px 6px 9px; }
+    .t { font-family: 'PT Serif', serif; font-weight: 700; font-size: 12px; line-height: 1.12; min-height: 2.3em; display: flex; align-items: center; }
+    .y { font-family: 'Bowlby One', sans-serif; font-size: 32px; line-height: 1; }
+    .a { font-family: 'PT Serif', serif; font-weight: 700; font-size: 9.5px; line-height: 1.1; }
+    .badge { position: absolute; top: -9px; right: -9px; width: 24px; height: 24px; border-radius: 50%; background: #ff2d55; color: #fff;
+      font-weight: 800; display: grid; place-items: center; font-size: 14px; border: 2px solid #fff; }
+    .item { width: 146px; }
+    .note { margin-top: 8px; font-size: 10.5px; color: #b3002d; font-weight: 700; text-align: center; line-height: 1.2; }
+    .grid { grid-template-columns: repeat(auto-fill, 146px); }
+    .grid.only-changed .item:not(.changed) { display: none; }
+    @media print {
+      header, .filters { display: none; }
+      body { background: #fff; }
+      .grid { gap: 4mm; padding: 6mm; grid-template-columns: repeat(auto-fill, 62mm); }
+      .card { width: 62mm; height: 88mm; box-shadow: none; outline: .2mm dashed #bbb; break-inside: avoid; padding: 3mm; border-radius: 4mm; }
+      .t { font-size: 15pt; } .y { font-size: 40pt; } .a { font-size: 11pt; }
+      .badge, .note { display: none; }
+      .item { width: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>GERMAN HIT – Alle Karten</h1>
+    <p id="info"></p>
+    <span class="legend"><i></i> = gegenüber deinen gedruckten Karten korrigiert</span>
+    <div class="filters">
+      <button id="fAll" class="on">Alle Karten</button>
+      <button id="fChanged">Nur korrigierte Karten</button>
+      <button onclick="print()">🖨 Drucken</button>
+    </div>
+  </header>
+  <div class="grid" id="grid"></div>
+  <script src="js/songs.js"></script>
+  <script src="js/colors.js"></script>
+  <script>
+    const esc = (t) => String(t).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    const songs = window.RUSHIT_SONGS;
+    const changed = songs.filter((s) => s.changed);
+    document.getElementById('info').textContent = `${songs.length} Karten, davon ${changed.length} korrigiert. Zum Drucken: Strg+P (beidseitig nicht nötig, das ist die Vorderseite).`;
+    document.getElementById('grid').innerHTML = songs.map((s) => {
+      const c = RUSHIT_COLORS[s.color];
+      return `<div class="item${s.changed ? ' changed' : ''}"><div class="card"><div class="panel" style="--l:${c.light};--d:${c.dark}">
+        <div class="t">${esc(s.title)}</div><div class="y">${s.year}</div><div class="a">${esc(s.artist)}</div></div>
+        ${s.changed ? '<span class="badge">!</span>' : ''}</div>${s.changed ? `<div class="note">${esc(s.changed)}</div>` : ''}</div>`;
+    }).join('');
+    const grid = document.getElementById('grid');
+    document.getElementById('fAll').onclick = (e) => { grid.classList.remove('only-changed'); e.target.classList.add('on'); fChanged.classList.remove('on'); };
+    document.getElementById('fChanged').onclick = (e) => { grid.classList.add('only-changed'); e.target.classList.add('on'); fAll.classList.remove('on'); };
+  </script>
+</body>
+</html>
