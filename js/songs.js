@@ -2447,5 +2447,239 @@ window.RUSHIT_SONGS = [
   "appleId": "1458500052",
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/fe/a1/d8/fea1d881-9b69-a408-5cd8-755d8af7b503/mzaf_4330683902926412067.plus.aac.p.m4a",
   "appleUrl": "https://music.apple.com/de/album/bling-bling/1458500046?i=1458500052"
+ },
+ {
+  "title": "Reime",
+  "artist": "Rödelheim Hartreim Projekt",
+  "year": 1994,
+  "color": "tuerkis",
+  "appleId": "547683276",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bc/49/0c/bc490cc4-8676-7d71-0b51-3c304904f617/mzaf_4150021185718786642.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/reime/547683107?i=547683276"
+ },
+ {
+  "title": "Fenster zum Hof",
+  "artist": "Stieber Twins",
+  "year": 1996,
+  "color": "gelb",
+  "appleId": "1775980963",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/84/66/96/846696e9-b735-c44c-b7a0-a104adae87fd/mzaf_11850638842972985181.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/fenster-zum-hof/1775980788?i=1775980963"
+ },
+ {
+  "title": "Krieger",
+  "artist": "Die Fantastischen Vier",
+  "year": 1995,
+  "color": "gold",
+  "appleId": "948649737",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fc/3f/dc/fc3fdcd6-9f04-bc48-17de-5f0557394887/mzaf_16489971426106863369.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/krieger/948649718?i=948649737"
+ },
+ {
+  "title": "Zu geil für diese Welt",
+  "artist": "Die Fantastischen Vier",
+  "year": 1993,
+  "color": "rot",
+  "appleId": "948650782",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6d/f5/94/6df5946d-c966-c232-49c5-4dd3253ef019/mzaf_8242036950543928369.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/zu-geil-f%C3%BCr-diese-welt/948650757?i=948650782"
+ },
+ {
+  "title": "Freisein",
+  "artist": "Sabrina Setlur",
+  "year": 1997,
+  "color": "rosa",
+  "appleId": "1119288364",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/16/ae/f1/16aef15c-8ea4-b97a-8196-08049a41f2d9/mzaf_9733639528034946403.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/freisein/1119288088?i=1119288364"
+ },
+ {
+  "title": "Mit dir",
+  "artist": "Freundeskreis",
+  "year": 1999,
+  "color": "lachs",
+  "appleId": "403067520",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a4/ee/b2/a4eeb25b-a744-ec94-1422-0ee25ea81df3/mzaf_12945979252520228247.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/mit-dir-feat-joy-denalane/403067435?i=403067520"
+ },
+ {
+  "title": "Leg dein Ohr auf die Schiene der Geschichte",
+  "artist": "Freundeskreis",
+  "year": 1997,
+  "color": "lila",
+  "appleId": "298144498",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/43/6a/fa/436afa7c-4bd9-37fa-1e06-0954421d9abe/mzaf_3157749516620847205.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/leg-dein-ohr-auf-die-schiene-der-geschichte/298144466?i=298144498"
+ },
+ {
+  "title": "Ja ja... deine Mudder",
+  "artist": "Fünf Sterne Deluxe",
+  "year": 1998,
+  "color": "braun",
+  "appleId": "897927410",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/00/ff/14/00ff1412-8130-501d-22a1-14f763fe1153/mzaf_1628667499697817422.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/ja-ja-deine-mudder/897927316?i=897927410"
+ },
+ {
+  "title": "Dein Herz schlägt schneller",
+  "artist": "Fünf Sterne Deluxe",
+  "year": 1998,
+  "color": "gruen",
+  "appleId": "891308089",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/66/a2/fa/66a2faa3-6442-4e5f-d965-ab16af506185/mzaf_8874344305367557230.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/dein-herz-schl%C3%A4gt-schneller/891308083?i=891308089"
+ },
+ {
+  "title": "Reimemonster",
+  "artist": "Afrob",
+  "year": 1999,
+  "color": "blau",
+  "appleId": "298152435",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c9/8a/7a/c98a7a22-b9e5-3125-66e9-9a3ca098dc15/mzaf_8353441912781335217.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/reimemonster-feat-ferris-mc/298152399?i=298152435"
+ },
+ {
+  "title": "Bon Voyage",
+  "artist": "Deichkind",
+  "year": 2000,
+  "color": "tuerkis",
+  "appleId": "1530936004",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview114/v4/71/1a/97/711a9752-37e1-fb22-4835-45cc64cedcec/mzaf_12724782482196829254.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/bon-voyage-feat-nina/1530935999?i=1530936004"
+ },
+ {
+  "title": "Rock On",
+  "artist": "Beginner",
+  "year": 1998,
+  "color": "gelb",
+  "appleId": "1440731822",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5a/81/3d/5a813d5b-e75c-d500-31e4-c7fe967842d3/mzaf_11180106773959749081.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/rock-on/1440731807?i=1440731822"
+ },
+ {
+  "title": "Da draussen",
+  "artist": "Fettes Brot",
+  "year": 1998,
+  "color": "gold",
+  "appleId": "1840173070",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/41/36/2f/41362fa6-2b8d-8c74-7306-6fa9d73947eb/mzaf_3996649377436081650.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/da-draussen/1840172663?i=1840173070"
+ },
+ {
+  "title": "Lieblingslied",
+  "artist": "Fettes Brot",
+  "year": 1998,
+  "color": "rot",
+  "appleId": "1840172852",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/96/c8/69/96c869bf-10c3-c17b-4578-7e3997268b93/mzaf_12256360256281458355.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/lieblingslied/1840172663?i=1840172852"
+ },
+ {
+  "title": "SoLaLa",
+  "artist": "Blumentopf",
+  "year": 2003,
+  "color": "rosa",
+  "appleId": "721271332",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/29/86/91/298691fc-93c4-ee99-e591-931cebcff899/mzaf_7374737486698343904.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/solala/721271171?i=721271332"
+ },
+ {
+  "title": "Dickes B",
+  "artist": "Seeed",
+  "year": 2001,
+  "color": "lachs",
+  "appleId": "358340939",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/67/5b/ea/675bea9a-6fb1-519e-76e5-1b444c791411/mzaf_11830727304478735736.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/dickes-b-single-version-feat-black-kappa/358340926?i=358340939"
+ },
+ {
+  "title": "Ding",
+  "artist": "Seeed",
+  "year": 2005,
+  "color": "lila",
+  "appleId": "1821908314",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/96/58/fc/9658fcf2-f05f-1ca0-35bf-137452acfa41/mzaf_11359514976492203404.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/ding/1821908099?i=1821908314"
+ },
+ {
+  "title": "Aufstehn!",
+  "artist": "Seeed",
+  "year": 2005,
+  "color": "braun",
+  "appleId": "78984825",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/19/02/ef/1902effd-5b52-3a18-9577-0a312e44783b/mzaf_17569792395553057301.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/aufstehn/78984870?i=78984825"
+ },
+ {
+  "title": "König von Deutschland",
+  "artist": "Eko Fresh",
+  "year": 2003,
+  "color": "gruen",
+  "appleId": "1272610710",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/8a/36/13/8a36137e-680d-0acd-49c7-758290ec3324/mzaf_11771111573398859184.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/k%C3%B6nig-von-deutschland/1272610708?i=1272610710"
+ },
+ {
+  "title": "Ein Teil von mir",
+  "artist": "Sido",
+  "year": 2006,
+  "color": "blau",
+  "appleId": "1437326568",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9c/12/d9/9c12d9e7-8ce9-50e0-b934-6d7263fc739e/mzaf_6383143326152733260.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/ein-teil-von-mir/1437326304?i=1437326568"
+ },
+ {
+  "title": "Aggroberlina",
+  "artist": "Fler",
+  "year": 2005,
+  "color": "tuerkis",
+  "appleId": "1437327299",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/fb/3d/74/fb3d74ba-191e-b362-2f15-8c3ecffe6038/mzaf_8656951515967195870.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/aggroberlina/1437327296?i=1437327299"
+ },
+ {
+  "title": "Zu elektrisch",
+  "artist": "Max Herre",
+  "year": 2004,
+  "color": "gelb",
+  "appleId": "403029819",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/84/58/99/845899fb-6098-f530-c0cd-b415ca8072c5/mzaf_583764535362794768.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/zu-elektrisch/403029803?i=403029819"
+ },
+ {
+  "title": "Hamma!",
+  "artist": "Culcha Candela",
+  "year": 2007,
+  "color": "gold",
+  "appleId": "1593832233",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/19/6b/26/196b26d2-8433-1454-1f06-62a0e187933e/mzaf_12018651406231207774.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/hamma-single-edit/1593832223?i=1593832233"
+ },
+ {
+  "title": "Monsta",
+  "artist": "Culcha Candela",
+  "year": 2007,
+  "color": "rot",
+  "appleId": "1593834204",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/21/e9/ba/21e9baf3-a34f-42e8-66fc-9277fa572224/mzaf_11446579997169661317.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/monsta/1593834195?i=1593834204"
+ },
+ {
+  "title": "Der Beweis",
+  "artist": "Kool Savas",
+  "year": 2002,
+  "color": "rosa",
+  "appleId": "267625477",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c8/0f/07/c80f07a2-3f1d-7e59-c4e0-3ca2f75c60f9/mzaf_17962178556277033366.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/der-beweis/267625281?i=267625477"
+ },
+ {
+  "title": "Dis wo ich herkomm",
+  "artist": "Samy Deluxe",
+  "year": 2009,
+  "color": "lachs",
+  "appleId": "721259122",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/08/cb/89/08cb8966-af62-d7c4-8af8-a9fa914a5f34/mzaf_15054125073917668021.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/dis-wo-ich-herkomm/721258921?i=721259122"
  }
 ];
