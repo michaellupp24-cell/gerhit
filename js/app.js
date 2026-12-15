@@ -798,7 +798,7 @@
     adPending = true;
     stopAudio();
     setPhase('ready');
-    $('endTitle').innerHTML = `Стоп!<br><small>${T('deckEmpty')}</small>`;
+    $('endTitle').innerHTML = `Stopp!<br><small>${T('deckEmpty')}</small>`;
     $('endText').textContent = T('allDone', { n: deck.length });
     $('trophy').hidden = true;
     renderRanking();
@@ -820,7 +820,7 @@
     setPhase('ready');
     const names = winners.map((w) => w.name);
     const txt = T('wins', { name: names.join(', ') });
-    $('endTitle').innerHTML = `Победа!<br><small>${esc(txt)}</small>`;
+    $('endTitle').innerHTML = `${esc(T('winner'))}<br><small>${esc(txt)}</small>`;
     $('endText').textContent = T('winGoal', { goal: GOAL });
     $('trophy').hidden = false;
     renderRanking();

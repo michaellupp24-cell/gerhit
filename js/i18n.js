@@ -152,6 +152,7 @@ window.I18n = (function () {
     replay: ['Nochmal', 'Again', 'Ещё раз', 'Ще раз', 'Da capo', 'Otra vez', '重播', 'もう一度', 'Tekrar', 'Réécouter'],
     nextCard: ['Nächste Karte', 'Next card', 'Следующая карта', 'Наступна картка', 'Carta successiva', 'Siguiente carta', '下一张', '次のカード', 'Sıradaki kart', 'Carte suivante'],
     nextPlayer: ['Weiter: {name}', 'Next: {name}', 'Дальше: {name}', 'Далі: {name}', 'Avanti: {name}', 'Sigue: {name}', '下一位：{name}', '次へ：{name}', 'Sıradaki: {name}', 'Suivant : {name}'],
+    winner: ['Gewinner!', 'Winner!', 'Победитель!', 'Переможець!', 'Vincitore!', '¡Ganador!', '获胜者！', '勝者！', 'Kazanan!', 'Gagnant !'],
     ceremony: ['Siegerehrung', 'Winner ceremony', 'Награждение', 'Нагородження', 'Premiazione', 'Premiación', '颁奖', '表彰式', 'Ödül töreni', 'Podium'],
     right: ['Richtig!', 'Correct!', 'Верно!', 'Правильно!', 'Esatto!', '¡Correcto!', '正确！', '正解！', 'Doğru!', 'Gagné !'],
     wrong: ['Falsch!', 'Wrong!', 'Неверно!', 'Неправильно!', 'Sbagliato!', '¡Error!', '错误！', '不正解！', 'Yanlış!', 'Raté !'],
