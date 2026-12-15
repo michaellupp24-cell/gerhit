@@ -2681,5 +2681,905 @@ window.RUSHIT_SONGS = [
   "appleId": "721259122",
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/08/cb/89/08cb8966-af62-d7c4-8af8-a9fa914a5f34/mzaf_15054125073917668021.plus.aac.p.m4a",
   "appleUrl": "https://music.apple.com/de/album/dis-wo-ich-herkomm/721258921?i=721259122"
+ },
+ {
+  "title": "Saft",
+  "artist": "Die Fantastischen Vier",
+  "year": 1992,
+  "color": "lila",
+  "appleId": "948650762",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/35/51/fe/3551fe01-3411-9a9f-e1fe-528085ca5d82/mzaf_17827551756300519265.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/saft/948650755?i=948650762"
+ },
+ {
+  "title": "Tunnel",
+  "artist": "Die Fantastischen Vier",
+  "year": 2018,
+  "color": "braun",
+  "appleId": "1308291309",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/92/c1/4f/92c14fb1-d837-c404-95a3-b62b5c20fe25/mzaf_17065047810902314736.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/tunnel/1308291299?i=1308291309"
+ },
+ {
+  "title": "Wie Weit",
+  "artist": "Die Fantastischen Vier & MIA.",
+  "year": 2024,
+  "color": "gruen",
+  "appleId": "1759547356",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e0/75/2e/e0752e80-533d-ec62-796c-84b6c6157f72/mzaf_10500222467080087296.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/wie-weit/1759547350?i=1759547356"
+ },
+ {
+  "title": "An Tagen wie diesen",
+  "artist": "Fettes Brot & Pascal Finkenauer",
+  "year": 2010,
+  "color": "blau",
+  "appleId": "1840328808",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7e/78/fb/7e78fb48-4557-3993-692b-6fec8230e08f/mzaf_17258837487997962198.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/an-tagen-wie-diesen/1840328805?i=1840328808"
+ },
+ {
+  "title": "Von der Liebe",
+  "artist": "Fettes Brot",
+  "year": 2015,
+  "color": "tuerkis",
+  "appleId": "1840179868",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5d/36/b5/5d36b5ab-ebd3-e217-2620-49791486f4d1/mzaf_4370494321860361904.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/von-der-liebe/1840179461?i=1840179868"
+ },
+ {
+  "title": "Für immer Immer",
+  "artist": "Fettes Brot",
+  "year": 2013,
+  "color": "gelb",
+  "appleId": "1840163535",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/98/88/02/98880281-f073-af4c-0f80-236e0d413c66/mzaf_586874169992693237.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/f%C3%BCr-immer-immer/1840163530?i=1840163535"
+ },
+ {
+  "title": "Gustav Gans",
+  "artist": "Beginner",
+  "year": 2003,
+  "color": "gold",
+  "appleId": "1453142801",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4a/15/ef/4a15efa2-80ba-f9f0-5fde-8647da4f6822/mzaf_3343655752639977588.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/gustav-gans/1453142542?i=1453142801"
+ },
+ {
+  "title": "So schön",
+  "artist": "Beginner",
+  "year": 2016,
+  "color": "rot",
+  "appleId": "1440836530",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9a/0e/0c/9a0e0c6f-028a-c9b2-0d3f-c009b85ed29c/mzaf_13238318182503548968.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/so-sch%C3%B6n-feat-dendemann/1440836179?i=1440836530"
+ },
+ {
+  "title": "Wenn der Vorhang fällt",
+  "artist": "Freundeskreis",
+  "year": 1997,
+  "color": "rosa",
+  "appleId": "298144648",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d8/78/01/d878016b-d86c-6c53-8e47-8a8e0fd6a9f6/mzaf_7380521802080413780.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/wenn-der-vorhang-f%C3%A4llt-feat-wasi/298144466?i=298144648"
+ },
+ {
+  "title": "Toast",
+  "artist": "Samy Deluxe & DJ Desue",
+  "year": 2026,
+  "color": "lachs",
+  "appleId": "6818505230",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e6/d3/68/e6d36848-26d0-e3b0-0725-3840f7bd28e1/mzaf_1238527645984336099.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/toast/6818505225?i=6818505230"
+ },
+ {
+  "title": "Poesie Album",
+  "artist": "Samy Deluxe",
+  "year": 2011,
+  "color": "lila",
+  "appleId": "716315863",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cf/62/a1/cf62a193-0a13-ef76-24a2-fae57bd5918d/mzaf_7883687555796409390.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/poesie-album/716315524?i=716315863"
+ },
+ {
+  "title": "Hab' gehört",
+  "artist": "Samy Deluxe",
+  "year": 2001,
+  "color": "braun",
+  "appleId": "830551780",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d4/74/f2/d474f2e9-ea92-e377-c340-57b4b6943e65/mzaf_6203157944169236939.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/hab-geh%C3%B6rt/830551718?i=830551780"
+ },
+ {
+  "title": "Irgendwie, Irgendwo, Irgendwann",
+  "artist": "Jan Delay",
+  "year": 2000,
+  "color": "gruen",
+  "appleId": "1484113471",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/66/16/c6/6616c68d-24d1-9a3b-1dc0-5afe1965f128/mzaf_8045698839452295563.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/irgendwie-irgendwo-irgendwann-feat-dennis-dubplate/1484113468?i=1484113471"
+ },
+ {
+  "title": "St. Pauli",
+  "artist": "Jan Delay",
+  "year": 2014,
+  "color": "blau",
+  "appleId": "1443545684",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/02/c3/0b/02c30b1f-08ed-2ca0-eee7-bb9b34e927b7/mzaf_16587080214687963436.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/st-pauli/1443545399?i=1443545684"
+ },
+ {
+  "title": "EULE",
+  "artist": "Jan Delay & Marteria",
+  "year": 2021,
+  "color": "tuerkis",
+  "appleId": "1548266215",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/43/27/97/43279722-252b-72a8-45b6-b93e62f6c8d1/mzaf_16263265586480483059.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/eule/1548266199?i=1548266215"
+ },
+ {
+  "title": "Rave On",
+  "artist": "Blumentopf",
+  "year": 1999,
+  "color": "gelb",
+  "appleId": "299835126",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4b/ce/80/4bce8013-54e4-fca7-ddfc-e7f34af3ad2a/mzaf_1855007755785971417.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/rave-on/299834907?i=299835126"
+ },
+ {
+  "title": "6 Meter 90",
+  "artist": "Blumentopf",
+  "year": 1997,
+  "color": "gold",
+  "appleId": "298154294",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/8c/be/60/8cbe60ca-f5cd-af71-ab12-6d624c7b16a4/mzaf_3215524105401722824.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/6-meter-90/298153674?i=298154294"
+ },
+ {
+  "title": "Luftbahn",
+  "artist": "Deichkind",
+  "year": 2008,
+  "color": "rot",
+  "appleId": "1442595464",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/57/bc/3f/57bc3fc5-07a2-87ec-8e1b-06ced753db81/mzaf_9555252488379305326.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/luftbahn/1442595205?i=1442595464"
+ },
+ {
+  "title": "Mehr als lebensgefährlich",
+  "artist": "Deichkind",
+  "year": 2015,
+  "color": "rosa",
+  "appleId": "1440951129",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/86/17/32/86173204-8859-87b5-07f4-5de3ed37cb39/mzaf_5442205420173105881.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/mehr-als-lebensgef%C3%A4hrlich/1440950701?i=1440951129"
+ },
+ {
+  "title": "Selber machen lassen",
+  "artist": "Deichkind",
+  "year": 2015,
+  "color": "lachs",
+  "appleId": "1440951300",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e2/9e/22/e29e227c-344f-1053-edc7-04897df69e20/mzaf_4111065761596238804.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/selber-machen-lassen-bonus-track/1440950701?i=1440951300"
+ },
+ {
+  "title": "Dancehall Caballeros",
+  "artist": "Seeed",
+  "year": 2000,
+  "color": "lila",
+  "appleId": "358367364",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/11/a0/b4/11a0b4f9-f5fb-ac73-f689-b2fa9d05db81/mzaf_16757668111458421089.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/dancehall-caballeros/358367363?i=358367364"
+ },
+ {
+  "title": "Hale-Bopp",
+  "artist": "Seeed",
+  "year": 2020,
+  "color": "braun",
+  "appleId": "1524266221",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c6/44/8e/c6448e5c-bc24-c877-b9a2-570e8ee168a4/mzaf_12429369957938455629.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/hale-bopp/1524266220?i=1524266221"
+ },
+ {
+  "title": "Wonderful Life",
+  "artist": "Seeed",
+  "year": 2011,
+  "color": "gruen",
+  "appleId": "1821908031",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/40/4d/0d/404d0d8a-fb6b-6a45-e8e9-28dc2cf791f3/mzaf_11073235441400582749.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/wonderful-life/1821907852?i=1821908031"
+ },
+ {
+  "title": "1ste Liebe",
+  "artist": "Max Herre & Joy Denalane",
+  "year": 2004,
+  "color": "blau",
+  "appleId": "403029805",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2d/66/ac/2d66ace6-f53e-3260-00bf-e64d4fa31419/mzaf_2861879441061539454.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/1ste-liebe/403029803?i=403029805"
+ },
+ {
+  "title": "Fühlt sich wie fliegen an",
+  "artist": "Max Herre",
+  "year": 2012,
+  "color": "tuerkis",
+  "appleId": "1445157132",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/80/c8/4b/80c84b61-1df1-19f3-727a-bd02f5304b80/mzaf_7429866071727658922.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/f%C3%BChlt-sich-wie-fliegen-an-feat-cro-clueso/1445156750?i=1445157132"
+ },
+ {
+  "title": "Limit",
+  "artist": "Kool Savas",
+  "year": 2014,
+  "color": "gelb",
+  "appleId": "924930492",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/18/19/8a/18198a02-f93c-caf2-9ec3-2e766b5c041f/mzaf_14072464730222678819.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/limit-feat-alex-prince/924930464?i=924930492"
+ },
+ {
+  "title": "AMG",
+  "artist": "Kool Savas & Alies",
+  "year": 2020,
+  "color": "gold",
+  "appleId": "1510597956",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c3/84/87/c3848724-0d04-bc5f-dd63-d2e3976cff90/mzaf_5856794743946716635.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/amg/1510597619?i=1510597956"
+ },
+ {
+  "title": "Das Urteil",
+  "artist": "Kool Savas",
+  "year": 2005,
+  "color": "rot",
+  "appleId": "286331464",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bb/f8/0d/bbf80d6a-70cd-8470-247f-d45189fb3860/mzaf_11817310825530895649.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/das-urteil/286331380?i=286331464"
+ },
+ {
+  "title": "SO HIGH",
+  "artist": "Azad",
+  "year": 2020,
+  "color": "rosa",
+  "appleId": "1738090198",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/22/45/26/224526b3-0e3c-ba0e-d0d3-47c23a03e8b2/mzaf_932011119770913715.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/so-high-feat-faiz-mangat/1738089916?i=1738090198"
+ },
+ {
+  "title": "A",
+  "artist": "Azad",
+  "year": 2003,
+  "color": "lachs",
+  "appleId": "819285186",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/c4/cd/9c/c4cd9c8f-8b3d-06ee-97fa-2864c928674a/mzaf_15228036606998100866.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/a/819285116?i=819285186"
+ },
+ {
+  "title": "Die Abrechnung",
+  "artist": "Eko Fresh presents German Dream Allstars",
+  "year": 2005,
+  "color": "lila",
+  "appleId": "255166812",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5e/a1/85/5ea1852e-a72f-f4ee-77d1-6d08f8ba9eda/mzaf_14497945644268036127.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/die-abrechnung/255166699?i=255166812"
+ },
+ {
+  "title": "1994",
+  "artist": "Eko Fresh",
+  "year": 2020,
+  "color": "braun",
+  "appleId": "1637894099",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/c9/42/0e/c9420ea1-8889-50b9-9633-8ad2b53e1996/mzaf_9213546123649651946.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/1994/1637894098?i=1637894099"
+ },
+ {
+  "title": "FLÜGEL",
+  "artist": "Sido",
+  "year": 2026,
+  "color": "gruen",
+  "appleId": "6818133454",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6e/d5/b2/6ed5b24f-0e82-246e-6105-6e6b67676efb/mzaf_14539444681188620022.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/fl%C3%BCgel/6818133439?i=6818133454"
+ },
+ {
+  "title": "2002",
+  "artist": "Sido & Apache 207",
+  "year": 2019,
+  "color": "blau",
+  "appleId": "1462078882",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c9/f4/e2/c9f4e251-beea-842d-bad7-757a8ef698fd/mzaf_16595333556287718980.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/2002/1462078792?i=1462078882"
+ },
+ {
+  "title": "Liebst du mich",
+  "artist": "Sido",
+  "year": 2022,
+  "color": "tuerkis",
+  "appleId": "1646050685",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5f/b9/50/5fb9502e-7996-c74b-0737-191308af4913/mzaf_4061295676032510236.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/liebst-du-mich/1646050155?i=1646050685"
+ },
+ {
+  "title": "Wenn wir kommen",
+  "artist": "Bushido",
+  "year": 2004,
+  "color": "gelb",
+  "appleId": "1555474812",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/59/ab/cb/59abcbf3-5181-3c9b-68b7-1c46560b5ddd/mzaf_9731926660932071714.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/wenn-wir-kommen/1555474711?i=1555474812"
+ },
+ {
+  "title": "Ching Ching",
+  "artist": "Bushido",
+  "year": 2008,
+  "color": "gold",
+  "appleId": "1555448866",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/4d/b9/29/4db9297e-26f7-640a-1ade-569ffcdcf07a/mzaf_3525400303085883581.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/ching-ching/1555448858?i=1555448866"
+ },
+ {
+  "title": "Tilt !",
+  "artist": "Peter Fox & 2nd Movement",
+  "year": 2026,
+  "color": "rot",
+  "appleId": "6839044338",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8d/c1/9a/8dc19a1c-ada5-40a5-6d61-3c2e4253f385/mzaf_5628552307184898814.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/tilt/6839044064?i=6839044338"
+ },
+ {
+  "title": "Walpurgisnacht",
+  "artist": "K.I.Z",
+  "year": 2007,
+  "color": "rosa",
+  "appleId": "1443074772",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/72/fc/47/72fc47d0-1327-533e-3412-49044e36335c/mzaf_15461460563226261641.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/walpurgisnacht/1443074617?i=1443074772"
+ },
+ {
+  "title": "Urlaub fürs Gehirn",
+  "artist": "K.I.Z",
+  "year": 2011,
+  "color": "lachs",
+  "appleId": "1440779446",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5d/61/d0/5d61d095-e3d6-5560-4b79-77cf30c98bca/mzaf_3649231951358116973.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/urlaub-f%C3%BCrs-gehirn/1440779234?i=1440779446"
+ },
+ {
+  "title": "sommer",
+  "artist": "Casper",
+  "year": 2023,
+  "color": "lila",
+  "appleId": "1694712614",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8d/f8/d4/8df8d484-c8c5-9464-90c6-b9a849da9543/mzaf_11601608387678515218.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/sommer-feat-cro/1694712496?i=1694712614"
+ },
+ {
+  "title": "Keine Angst",
+  "artist": "Casper",
+  "year": 2017,
+  "color": "braun",
+  "appleId": "1123038087",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/28/da/54/28da54a4-3a57-f590-3a2f-cda3a9e36512/mzaf_8808838361615429105.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/keine-angst-feat-drangsal/1123037907?i=1123038087"
+ },
+ {
+  "title": "TNT",
+  "artist": "Casper",
+  "year": 2021,
+  "color": "gruen",
+  "appleId": "1584369620",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4d/57/9f/4d579f1e-0f7e-6648-f052-a2ca5ec47564/mzaf_15357079339160726759.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/tnt-feat-tua/1584369614?i=1584369620"
+ },
+ {
+  "title": "Niemand bringt Marten um",
+  "artist": "Marteria",
+  "year": 2021,
+  "color": "blau",
+  "appleId": "1545291308",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview124/v4/11/fd/98/11fd9879-8449-cca9-8826-67340681559c/mzaf_1903182217413759348.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/niemand-bringt-marten-um/1545291307?i=1545291308"
+ },
+ {
+  "title": "Marteria Girl",
+  "artist": "Marteria",
+  "year": 2010,
+  "color": "tuerkis",
+  "appleId": "1625550164",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bb/48/04/bb480453-7011-aba9-accb-3ab7d6ab3fa5/mzaf_6224790410542102558.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/marteria-girl/1625550158?i=1625550164"
+ },
+ {
+  "title": "Denk an dich",
+  "artist": "Marteria & Casper",
+  "year": 2018,
+  "color": "gelb",
+  "appleId": "1403897004",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e3/bc/24/e3bc24dd-ab18-2c17-bba3-f90522894d84/mzaf_14048241680664461473.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/denk-an-dich-feat-kat-frankie/1403896226?i=1403897004"
+ },
+ {
+  "title": "Nie mehr",
+  "artist": "CRO",
+  "year": 2012,
+  "color": "gold",
+  "appleId": "1806154790",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a1/69/84/a1698439-1bb1-1ac9-fc0c-027f6b17c551/mzaf_2916626183658998817.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/nie-mehr/1806154343?i=1806154790"
+ },
+ {
+  "title": "letzter song",
+  "artist": "CRO",
+  "year": 2021,
+  "color": "rot",
+  "appleId": "1579323649",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/db/f9/a9/dbf9a9a2-ea22-ba05-d9b8-dec8285a00af/mzaf_14712370443994152174.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/letzter-song/1579322186?i=1579323649"
+ },
+ {
+  "title": "Ein Teil",
+  "artist": "CRO",
+  "year": 2012,
+  "color": "rosa",
+  "appleId": "1802914237",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/91/5c/8d/915c8de9-7543-8180-4449-49ff056eb7e6/mzaf_14685251283129536836.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/ein-teil/1802913929?i=1802914237"
+ },
+ {
+  "title": "Hi Kids",
+  "artist": "CRO",
+  "year": 2012,
+  "color": "lachs",
+  "appleId": "1802915096",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/97/66/25/976625d2-e1ee-91a3-00e2-caf8a930f0a5/mzaf_15887768229262030255.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/hi-kids/1802915092?i=1802915096"
+ },
+ {
+  "title": "Kompass ohne Norden",
+  "artist": "Prinz Pi",
+  "year": 2013,
+  "color": "lila",
+  "appleId": "1684597620",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/79/40/6c/79406cc9-2d71-15d2-dd27-c8163fc1478a/mzaf_13974852766638524661.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/kompass-ohne-norden/1684597249?i=1684597620"
+ },
+ {
+  "title": "Glück",
+  "artist": "Prinz Pi",
+  "year": 2013,
+  "color": "braun",
+  "appleId": "1684597926",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/dc/ae/9e/dcae9ecc-fa9c-c17a-fc55-9baf777794c6/mzaf_7576252010364148952.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/gl%C3%BCck/1684597249?i=1684597926"
+ },
+ {
+  "title": "Stay in Touch",
+  "artist": "Alligatoah",
+  "year": 2022,
+  "color": "gruen",
+  "appleId": "1680001757",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/29/1a/da/291ada44-a724-4c0d-8501-599ee1d35150/mzaf_16217847211651257436.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/stay-in-touch/1680000098?i=1680001757"
+ },
+ {
+  "title": "PARTNER IN CRIME",
+  "artist": "Alligatoah & Tarek K.I.Z",
+  "year": 2024,
+  "color": "blau",
+  "appleId": "1735340046",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/df/9b/a3/df9ba3d8-8748-c050-5963-8e3ce34f31e2/mzaf_1622000976631186869.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/partner-in-crime/1735338687?i=1735340046"
+ },
+ {
+  "title": "SO RAUS",
+  "artist": "Alligatoah & Fred Durst",
+  "year": 2023,
+  "color": "tuerkis",
+  "appleId": "1718777790",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/1c/72/0f/1c720f68-fb5c-683f-f677-236e48879ea7/mzaf_8236829908905112477.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/so-raus/1718777782?i=1718777790"
+ },
+ {
+  "title": "Ventilator",
+  "artist": "Die Orsons",
+  "year": 2015,
+  "color": "gelb",
+  "appleId": "1443399402",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/de/51/71/de517128-3d34-459f-9ab2-00808ebc8806/mzaf_8004700185241195718.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/ventilator/1443399026?i=1443399402"
+ },
+ {
+  "title": "Dear Mozart",
+  "artist": "Die Orsons",
+  "year": 2019,
+  "color": "gold",
+  "appleId": "1462406340",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/86/10/fd/8610fd06-8246-88c1-24b9-a55215acb599/mzaf_6318320765186942695.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/dear-mozart/1462406229?i=1462406340"
+ },
+ {
+  "title": "Mathematik",
+  "artist": "MoTrip",
+  "year": 2015,
+  "color": "rot",
+  "appleId": "1440851441",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/91/aa/be/91aabee3-8316-38d4-c069-42370f5f1416/mzaf_6718134652162860766.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/mathematik/1440851257?i=1440851441"
+ },
+ {
+  "title": "Wie ein Dealer",
+  "artist": "MoTrip",
+  "year": 2015,
+  "color": "rosa",
+  "appleId": "1440851442",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/60/c8/07/60c80713-e13e-7190-e454-6c0845b9a05c/mzaf_9901969164824572749.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/wie-ein-dealer/1440851257?i=1440851442"
+ },
+ {
+  "title": "Oktober in Europa",
+  "artist": "Antilopen Gang",
+  "year": 2024,
+  "color": "lachs",
+  "appleId": "1737463850",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bd/7e/d6/bd7ed6fd-f378-7335-56ee-3fe6294b0397/mzaf_18254599732140522599.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/oktober-in-europa/1737463848?i=1737463850"
+ },
+ {
+  "title": "Für wenige",
+  "artist": "Antilopen Gang",
+  "year": 2024,
+  "color": "lila",
+  "appleId": "1753139667",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/aa/ef/cf/aaefcf0f-0bc3-3826-5b6c-3ee183c61432/mzaf_1796710061903742387.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/f%C3%BCr-wenige/1753139282?i=1753139667"
+ },
+ {
+  "title": "Weg von hier",
+  "artist": "Antilopen Gang",
+  "year": 2024,
+  "color": "braun",
+  "appleId": "1753139969",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/37/d9/1c/37d91cab-0283-69fa-98f8-9272dca20878/mzaf_6804474726303064219.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/weg-von-hier/1753139282?i=1753139969"
+ },
+ {
+  "title": "Wann werd ich endlich ausgetauscht?",
+  "artist": "Fatoni",
+  "year": 2026,
+  "color": "gruen",
+  "appleId": "1883019491",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0e/b3/49/0eb34940-96ee-9fa5-3938-aff6abfa7f57/mzaf_4232070466453639883.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/wann-werd-ich-endlich-ausgetauscht/1883019487?i=1883019491"
+ },
+ {
+  "title": "Wunderbare Welt",
+  "artist": "Fatoni",
+  "year": 2023,
+  "color": "blau",
+  "appleId": "6778604050",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c2/5a/0a/c25a0af6-58d2-f3e7-0812-acd30c14bcee/mzaf_7298932680526837382.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/wunderbare-welt/6778604049?i=6778604050"
+ },
+ {
+  "title": "Licht",
+  "artist": "Megaloh & MONSOUN",
+  "year": 2022,
+  "color": "tuerkis",
+  "appleId": "1634441519",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/80/60/33/806033ea-c73b-67f6-ecc3-2b9c255637e5/mzaf_5061010682945775760.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/licht/1634441511?i=1634441519"
+ },
+ {
+  "title": "Muss los",
+  "artist": "Megaloh",
+  "year": 2021,
+  "color": "gelb",
+  "appleId": "1571809263",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ad/cc/d2/adccd2e2-f8ee-ea99-3ca1-dd260862b69d/mzaf_1451590981168996624.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/muss-los/1571808236?i=1571809263"
+ },
+ {
+  "title": "Alle Jubilare wieder",
+  "artist": "Dendemann",
+  "year": 2019,
+  "color": "gold",
+  "appleId": "1440026973",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c1/be/c4/c1bec4ef-86df-731b-1b6e-ceaaa7c5406a/mzaf_196266704881654998.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/alle-jubilare-wieder-feat-casper/1440026969?i=1440026973"
+ },
+ {
+  "title": "Wiederstand",
+  "artist": "Dendemann",
+  "year": 2026,
+  "color": "rot",
+  "appleId": "6804610187",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/19/a2/63/19a26349-723a-4eba-2b58-b766026fbdf7/mzaf_2402359844493227242.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/wiederstand/6804610058?i=6804610187"
+ },
+ {
+  "title": "Hör Nie Auf",
+  "artist": "OK KID",
+  "year": 2026,
+  "color": "rosa",
+  "appleId": "1884004976",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f5/21/94/f52194af-adf2-610b-1f58-a0cb77f9e8c9/mzaf_4843945904483538081.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/h%C3%B6r-nie-auf/1884004955?i=1884004976"
+ },
+ {
+  "title": "Gute Menschen",
+  "artist": "OK KID",
+  "year": 2015,
+  "color": "lachs",
+  "appleId": "1073139633",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/1d/c3/b4/1dc3b44f-b9e1-3aac-80ce-a17cad3546fc/mzaf_2896857620364168133.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/gute-menschen/1073139626?i=1073139633"
+ },
+ {
+  "title": "Puls",
+  "artist": "Genetikk",
+  "year": 2012,
+  "color": "lila",
+  "appleId": "1477896221",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5c/d9/70/5cd97042-8563-8011-7fb4-1a58e2affa6c/mzaf_3581190116652020588.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/puls/1477896209?i=1477896221"
+ },
+ {
+  "title": "Genie & Wahnsinn",
+  "artist": "Genetikk",
+  "year": 2012,
+  "color": "braun",
+  "appleId": "1477896327",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f0/81/5b/f0815bb7-6fcb-dc6a-fcf1-1cb11fc50596/mzaf_16758017923127385068.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/genie-wahnsinn/1477896209?i=1477896327"
+ },
+ {
+  "title": "X-Mas Time",
+  "artist": "Money Boy",
+  "year": 2010,
+  "color": "gruen",
+  "appleId": "411666836",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/68/8f/41/688f4130-88ae-b360-066d-99c007da421b/mzaf_5633677362707820179.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/x-mas-time/411666835?i=411666836"
+ },
+ {
+  "title": "So Fresh & So Drippy",
+  "artist": "Money Boy",
+  "year": 2023,
+  "color": "blau",
+  "appleId": "1667688070",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview113/v4/04/88/4c/04884cfa-b4e2-5a1b-6328-5502446e8eee/mzaf_3821898473842387535.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/so-fresh-so-drippy/1667688061?i=1667688070"
+ },
+ {
+  "title": "Porzellan",
+  "artist": "Kontra K & NESS",
+  "year": 2026,
+  "color": "tuerkis",
+  "appleId": "6816907599",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/69/39/04/693904af-52fb-386b-c9ef-840f243e4a52/mzaf_13745215967692581806.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/porzellan/6816907598?i=6816907599"
+ },
+ {
+  "title": "Follow",
+  "artist": "Kontra K, Sido & Leony",
+  "year": 2022,
+  "color": "gelb",
+  "appleId": "1669035974",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e5/8e/33/e58e338d-44ea-429b-b4cb-d19a97ebf8f9/mzaf_13131391986311112687.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/follow/1669035964?i=1669035974"
+ },
+ {
+  "title": "Blei",
+  "artist": "Kontra K",
+  "year": 2019,
+  "color": "gold",
+  "appleId": "1464890642",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/36/1b/2b/361b2b80-a766-b9d0-3f5d-f52eae401155/mzaf_16702909742087247940.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/blei-feat-veysel/1464890602?i=1464890642"
+ },
+ {
+  "title": "1999, Pt. II",
+  "artist": "Haftbefehl",
+  "year": 2014,
+  "color": "rot",
+  "appleId": "1443215376",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/65/ac/88/65ac88f1-d186-939d-a654-a392888c2baf/mzaf_200189585473977267.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/1999-pt-ii/1443215360?i=1443215376"
+ },
+ {
+  "title": "Bolon",
+  "artist": "Haftbefehl",
+  "year": 2020,
+  "color": "rosa",
+  "appleId": "1501874357",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7b/f2/73/7bf2737a-4b9c-d1f6-29c9-859720bf30d4/mzaf_11201987033338370006.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/bolon/1501874350?i=1501874357"
+ },
+ {
+  "title": "Ich weiß nicht mal wie sie heißt",
+  "artist": "Capital Bra & Bozza",
+  "year": 2020,
+  "color": "lachs",
+  "appleId": "1517458451",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a0/b4/3c/a0b43c8c-5210-7325-e6e9-2cc0a418a0cd/mzaf_7882596925577027104.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/ich-wei%C3%9F-nicht-mal-wie-sie-hei%C3%9Ft/1517458265?i=1517458451"
+ },
+ {
+  "title": "Allein",
+  "artist": "Capital Bra",
+  "year": 2018,
+  "color": "lila",
+  "appleId": "1492444163",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/cd/ab/28/cdab289a-59d3-971f-936e-ccab7c6840d1/mzaf_98202537947316842.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/allein/1492444162?i=1492444163"
+ },
+ {
+  "title": "Frühstück in Paris",
+  "artist": "Capital Bra & CRO",
+  "year": 2020,
+  "color": "braun",
+  "appleId": "1527115812",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ec/9e/2b/ec9e2b4e-4e1e-4c3a-6df8-51cd8f47fc1d/mzaf_2501421264546156315.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/fr%C3%BChst%C3%BCck-in-paris/1527115811?i=1527115812"
+ },
+ {
+  "title": "Pass auf wen du liebst",
+  "artist": "Ufo361",
+  "year": 2019,
+  "color": "gruen",
+  "appleId": "1680053134",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/aa/09/17/aa0917e8-a05d-c987-42f6-15191be4b594/mzaf_11371057841420998506.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/pass-auf-wen-du-liebst/1680052812?i=1680053134"
+ },
+ {
+  "title": "Ich hör nicht auf",
+  "artist": "Ufo361",
+  "year": 2016,
+  "color": "blau",
+  "appleId": "1140083497",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d5/de/8e/d5de8e1d-e6eb-7dfa-ef7e-169a390a21b7/mzaf_3958161436641773072.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/ich-h%C3%B6r-nicht-auf/1140083479?i=1140083497"
+ },
+ {
+  "title": "Ihr Hobby",
+  "artist": "Bonez MC & Maxwell",
+  "year": 2020,
+  "color": "tuerkis",
+  "appleId": "1528318689",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b9/6a/ce/b96acea4-dd01-6411-8ae6-1497b8c5584c/mzaf_12412167503640367420.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/ihr-hobby/1528317784?i=1528318689"
+ },
+ {
+  "title": "Buzz Down",
+  "artist": "Bonez MC",
+  "year": 2022,
+  "color": "gelb",
+  "appleId": "1657020171",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/18/2f/10/182f1099-c795-2fe0-358e-7f98aff1e88a/mzaf_4035072273752060793.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/buzz-down/1657020166?i=1657020171"
+ },
+ {
+  "title": "Gefährlich",
+  "artist": "Gzuz & Bonez MC",
+  "year": 2015,
+  "color": "gold",
+  "appleId": "1584774747",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d1/66/1f/d1661f1a-52bc-6742-f130-ca93997b5bbe/mzaf_4832657311046250397.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/gef%C3%A4hrlich/1584774743?i=1584774747"
+ },
+ {
+  "title": "Paff Paff und weiter",
+  "artist": "Gzuz & Bonez MC",
+  "year": 2016,
+  "color": "rot",
+  "appleId": "1443206938",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/16/1b/e0/161be097-0d47-b20c-7913-117230f3cc6d/mzaf_8932183184974292353.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/paff-paff-und-weiter-feat-capital/1443206933?i=1443206938"
+ },
+ {
+  "title": "Strada",
+  "artist": "RAF Camora & Ahmad Amin",
+  "year": 2023,
+  "color": "rosa",
+  "appleId": "1690822375",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ae/58/63/ae586301-c3b5-2125-719b-9676c939f1da/mzaf_7473982923129836878.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/strada/1690822367?i=1690822375"
+ },
+ {
+  "title": "Maschine",
+  "artist": "RAF Camora & The Cratez",
+  "year": 2020,
+  "color": "lachs",
+  "appleId": "1491012948",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8d/9a/33/8d9a33a5-a56d-a4af-a09e-abd4af5d3daf/mzaf_6679428136780898359.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/maschine/1491012947?i=1491012948"
+ },
+ {
+  "title": "Whip",
+  "artist": "Trettmann & RIN",
+  "year": 2024,
+  "color": "lila",
+  "appleId": "1739092444",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/12/81/f0/1281f0ba-dfa6-febf-4a33-cbcd6f1a4531/mzaf_15794496405944272691.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/whip/1739092212?i=1739092444"
+ },
+ {
+  "title": "070 Shake",
+  "artist": "Trettmann & Bonez MC",
+  "year": 2024,
+  "color": "braun",
+  "appleId": "1772649062",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fa/55/9f/fa559fa0-661d-d688-85bb-fa017e7b040b/mzaf_4414479667803950715.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/070-shake/1772648967?i=1772649062"
+ },
+ {
+  "title": "Was solls",
+  "artist": "Trettmann & Megaloh",
+  "year": 2015,
+  "color": "gruen",
+  "appleId": "1506964683",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/c6/4c/c6/c64cc6a0-89e7-3125-c0c7-74c2d8290a26/mzaf_57958690515570136.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/was-solls/1506964679?i=1506964683"
+ },
+ {
+  "title": "Dior 2001",
+  "artist": "RIN",
+  "year": 2018,
+  "color": "blau",
+  "appleId": "1473865026",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1d/b6/ae/1db6aec0-8b73-742b-75fc-382ecce9b785/mzaf_5245090323696433658.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/dior-2001/1473865023?i=1473865026"
+ },
+ {
+  "title": "Alien",
+  "artist": "RIN",
+  "year": 2019,
+  "color": "tuerkis",
+  "appleId": "1488319526",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f5/a3/e9/f5a3e9ab-1d59-1ebd-fb94-2e313193f02a/mzaf_17019917327352337281.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/alien/1488319513?i=1488319526"
+ },
+ {
+  "title": "Bros",
+  "artist": "RIN",
+  "year": 2017,
+  "color": "gelb",
+  "appleId": "1473868371",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/10/90/21/10902166-f18a-cbb0-433a-39928ec879e1/mzaf_6885424033385677182.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/bros/1473868354?i=1473868371"
+ },
+ {
+  "title": "Samurai Schwert",
+  "artist": "Yung Hurn",
+  "year": 2026,
+  "color": "gold",
+  "appleId": "1850509859",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/65/28/fa/6528fa1a-bac2-ebd4-1f49-73839cdcc005/mzaf_7922599051713498545.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/samurai-schwert/1850509856?i=1850509859"
+ },
+ {
+  "title": "HOLLISTER",
+  "artist": "Yung Hurn",
+  "year": 2022,
+  "color": "rot",
+  "appleId": "1656800088",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/00/7c/ca/007cca58-1071-b11d-46f7-22c08b714ab6/mzaf_9408837777068289740.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/hollister-feat-en6o/1656799612?i=1656800088"
+ },
+ {
+  "title": "20.000 Rosen",
+  "artist": "Sierra Kidd",
+  "year": 2014,
+  "color": "rosa",
+  "appleId": "1766113713",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9d/98/84/9d988489-6a8a-085d-a2cb-c56f40a981a4/mzaf_3262800299709686391.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/20-000-rosen/1766113036?i=1766113713"
+ },
+ {
+  "title": "Knicklicht",
+  "artist": "Sierra Kidd",
+  "year": 2014,
+  "color": "lachs",
+  "appleId": "1766113449",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8c/0d/d5/8c0dd5b9-a221-b600-5d2f-270756a98f10/mzaf_10715407160608948678.plus.aac.p.m4a",
+  "appleUrl": "https://music.apple.com/de/album/knicklicht/1766113036?i=1766113449"
  }
 ];
