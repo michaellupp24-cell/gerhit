@@ -339,32 +339,6 @@ body.reduced .tl-slot, body.reduced .timeline.placing .tl-slot { animation: none
 .start-deck { width: 120px; height: 168px; min-width: 120px; min-height: 168px; flex: none; }
 .mini-card.back { background-size: 90px 90px; }
 
-/* ================= Musikquelle wählen ================= */
-.source-pick { display: flex; flex-direction: column; align-items: center; gap: 6px; width: min(86vw, 380px); }
-.sp-label { font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
-.sp-options { display: flex; width: 100%; padding: 4px; gap: 4px; border-radius: 16px; background: rgba(0,0,0,.55); border: 2px solid rgba(255,255,255,.15); }
-.sp-options button { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 6px; border: 0; border-radius: 12px;
-  background: transparent; color: #fff; font: 800 .98rem var(--ui); cursor: pointer; opacity: .6; transition: background .25s, opacity .25s, transform .3s cubic-bezier(.34,1.8,.5,1); }
-.sp-options button:active { transform: scale(.93); }
-.sp-options button.on { opacity: 1; background: rgba(255,255,255,.14); box-shadow: 0 0 16px var(--spc, #fa2d48), inset 0 0 0 2px var(--spc, #fa2d48); }
-.sp-options button[data-src=apple] { --spc: #fa2d48; }
-.sp-options button[data-src=youtube] { --spc: #ff0033; }
-.sp-ico { width: 24px; height: 24px; border-radius: 7px; display: grid; place-items: center; font-size: .8rem; color: #fff; }
-.sp-ico.am { background: linear-gradient(180deg, #fb5c74, #fa233b); }
-.sp-ico.yt { background: #ff0033; border-radius: 7px; padding-left: 2px; }
-body[data-source=youtube] #btnApple { display: none; }
-.yt-warn { border-color: #ff0033 !important; box-shadow: 0 0 34px rgba(255,0,51,.45); }
-.yt-warn small { font-size: 1rem; line-height: 1.45; opacity: .95; }
-.yt-steps { font-size: 1.8rem; letter-spacing: .1em; }
-
-/* ================= YouTube-Player im Spiel ================= */
-.yt-box { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 4;
-  width: max(var(--card-w), 220px); height: max(calc(var(--card-w) * 1.4), 220px); /* YouTube verlangt mind. 200×200 */
-  border-radius: 16px; overflow: hidden; background: #000; border: 4px solid #ff0033; box-shadow: 0 0 30px rgba(255,0,51,.5);
-  visibility: hidden; opacity: 0; transition: opacity .35s; }
-.yt-box iframe { width: 100%; height: 100%; display: block; border: 0; }
-#screenGame.yt-on .yt-box { visibility: visible; opacity: 1; }
-#screenGame.yt-on[data-phase="playing"] #activeCard, #screenGame.yt-on[data-phase="playing"] #cardGlow { opacity: 0 !important; }
 
 /* ================= Handy: Karte passt immer zwischen Namen und Zeitleiste ================= */
 /* Die 440px sind der Platz für Kopfzeile, Namen, Equalizer, Zeit, Zeitleiste und Knöpfe. */
@@ -419,7 +393,7 @@ body[data-source=youtube] #btnApple { display: none; }
 .year-box .yr-count.empty { color: #ff7a8a; opacity: 1; }
 body.reduced .yr-digit > span { transition-duration: .12s; }
 
-/* YouTube: Bedenkzeit abgelaufen */
+/* Bedenkzeit abgelaufen */
 .expired-label { display: none; position: relative; flex-direction: column; align-items: center; font-size: calc(var(--card-w) * .2); line-height: 1.2; }
 .expired-label b { font-size: calc(var(--card-w) * .075); text-transform: uppercase; color: #ff7a8a; }
 #screenGame.expired .expired-label { display: flex; }
@@ -444,18 +418,8 @@ body.reduced .yr-digit > span { transition-duration: .12s; }
 #screenGame[data-phase="error"] .broken-label { display: flex; }
 #screenGame:not([data-phase="error"]) #btnSkip { display: none; }
 
-/* Richtig erraten im YouTube-Modus: Karte links, das Video läuft rechts daneben weiter (mind. 200x200, sichtbar) */
-#screenGame.yt-on[data-phase="revealed"] { --card-w: clamp(92px, calc(100vw - 250px), 150px); }
-#screenGame.yt-on[data-phase="revealed"] .active-wrap { margin-right: 208px; }
-#screenGame.yt-on[data-phase="revealed"] .yt-box { left: calc(100% + 8px); translate: 0 -50%; width: 200px; height: 200px; }
-#screenGame.yt-on[data-phase="revealed"] .result { margin-top: -26px; }
-
-/* Karte ist in die Leiste geflogen: das Video bleibt in der Mitte */
-.yt-box { transition: opacity .35s, left .45s, translate .45s, width .45s, height .45s; }
+/* Karte ist in die Leiste geflogen */
 #screenGame.landed #cardGlow { display: none; }
-#screenGame.landed.yt-on[data-phase="revealed"] { --card-w: clamp(160px, calc((100dvh - var(--safe-t) - var(--safe-b) - 440px) * .714), 210px); }
-#screenGame.landed.yt-on[data-phase="revealed"] .active-wrap { margin-right: 0; }
-#screenGame.landed.yt-on[data-phase="revealed"] .yt-box { left: 50%; translate: -50% -50%; width: min(86vw, 320px); height: 224px; }
 
 /* Einstellungen: Sprachwahl mit Flaggen */
 #settingsModal .modal-box { max-height: calc(100dvh - 40px); overflow-y: auto; }

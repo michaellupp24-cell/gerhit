@@ -251,7 +251,7 @@
     if (fire || !window.confetti || !window.confetti.create) return fire;
     fCanvas = document.createElement('canvas');
     fCanvas.setAttribute('aria-hidden', 'true');
-    // Nur sichtbar, solange Konfetti fliegt: Eine dauerhafte Ebene über dem YouTube-Video macht es auf iPhones schwarz
+    // Nur sichtbar, solange Konfetti fliegt: eine dauerhafte Ebene kostet Leistung
     fCanvas.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:50;display:none;';
     document.body.appendChild(fCanvas);
     sizeConfetti();

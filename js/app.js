@@ -3,7 +3,7 @@
   const $ = (id) => document.getElementById(id);
   const COLORS = window.RUSHIT_COLORS;
   const PALETTE_HEX = window.RUSHIT_COLOR_KEYS.map((k) => COLORS[k].glow);
-  // Spielbare Lieder hängen von der gewählten Musikquelle ab (Apple Music / YouTube)
+  // Spielbar ist jedes Lied mit Apple-Hörprobe
   const songList = () => (window.RUSHIT_SONGS || []).filter((s) => window.Music.playable(s));
   const gsap = window.gsap;
   const T = window.I18n.t;
@@ -345,8 +345,8 @@
       const byKey = new Map((window.RUSHIT_SONGS || []).map((s) => [keyOf(s), s]));
       deck = remote.deck.map((k) => byKey.get(k)).filter(Boolean);
       players = remote.players.map((p) => ({ name: p.name, color: p.color, peer: p.peer, timeline: [{ start: true, year: p.start }] }));
-      GOAL = remote.goal; settings.think = remote.think; window.Music.mode = remote.mode;
-      renderSource();
+      GOAL = remote.goal; settings.think = remote.think;
+      renderThink();
     } else {
       if (online) players = players.filter((p) => !ON.isGone(p.peer)); // Online: wer gegangen ist, spielt die neue Runde nicht mit
       // Eigenes Deck (Premium) – sonst alle Lieder im gewählten Jahreszeitraum. Gespielt wird immer gemischt.
@@ -370,7 +370,6 @@
     renderScoreboard();
     window.Fx.setMode('idle');
     show('game');
-    if (window.Music.mode === 'youtube') window.Music.prepareYouTube().catch((e) => console.warn(e));
     keepAwake();
     gsap.delayedCall(D(0.5), () => { renderTurn(); renderTimeline(); gsap.from('#timeline > *', { y: 30, opacity: 0, stagger: 0.05, duration: D(0.4), ease: 'back.out(2)', clearProps: 'transform,opacity' }); shuffleAnim(); });
   }
@@ -439,7 +438,6 @@
     stopAudio();
     source = window.Music.sourceFor(song);
     source.onEnded = onEnded;
-    game.classList.toggle('yt-on', window.Music.isYouTube(source));
     setMediaSession();
     const s = source;
     timeUp = false;
@@ -468,15 +466,11 @@
   function playFallback(song, s, e) {
     console.warn(e);
     if (current !== song || source !== s || phase !== 'playing' || game.classList.contains('expired')) return;
-    const yt = window.Music.isYouTube(s);
-    const config = yt && e && e.code === 153; // liegt am Player, nicht am Lied -> immer auf die Hörprobe ausweichen
-    // Video kaputt/gesperrt (z. B. 150: Plattenfirma erlaubt Einbetten auf dieser Adresse nicht) ->
-    // immer lieber die Apple-Hörprobe spielen als eine Fehlerkarte zeigen.
-    // Gilt auch ohne Fehlercode: Auf Handys meldet YouTube die Sperre teils gar nicht, dann greift die Wache.
+    // Ganzes Lied geht nicht -> lieber die Apple-Hörprobe spielen als eine Fehlerkarte zeigen
     if (!window.Music.isFull(s) || !(song.preview || song.appleId)) return showBroken();
     stopAudio();
     setExpired(false);
-    toast(T(config ? 'ytNoWeb' : yt ? 'videoBad' : 'fullBad'));
+    toast(T('fullBad'));
     const p = source = window.Music.previewSource(); p.onEnded = onEnded;
     const failed = (err) => playFallback(song, p, err);
     p.onError = failed;
@@ -513,22 +507,14 @@
     if (flyTween) { flyTween.kill(); flyTween = null; }
     game.classList.remove('landed');
     if (source) { source.onEnded = source.onError = null; source.stop(); }
-    game.classList.remove('yt-on');
     window.Fx.Beat.playing = false;
   }
-  // YouTube-Modus: Zeit um -> anhalten, Player schließen, Karte gesperrt ("Abgelaufen")
   function setExpired(on) {
     game.classList.toggle('expired', on);
     $('btnPause').disabled = $('btnReplay').disabled = on;
   }
-  function lockCard() {
-    if (window.Music.isYouTube(source)) source.lock(); else source.pause();
-    game.classList.remove('yt-on');
-    setExpired(true);
-    stopFloat();
-  }
   function onEnded() { window.Fx.Beat.playing = false; setPauseLabel(); if (phase === 'playing') window.Fx.setMode('idle'); }
-  // playing: gerade gedrückt – YouTube meldet seinen neuen Zustand erst etwas später
+  // playing: gerade gedrückt – der Player meldet seinen neuen Zustand erst etwas später
   function setPauseLabel(playing = !!source && !source.isPaused()) { $('btnPause').textContent = playing ? `⏸ ${T('pause')}` : `▶ ${T('resume')}`; }
   function togglePause(forcePause) {
     if (!source || game.classList.contains('expired')) return;
@@ -561,12 +547,9 @@
 
   // ---------- Pro Bild: Ring, Zeit, Countdown, Leuchten ----------
   let colorShift = 0, lastShift = -1, timeUp = false, msTimer = 0;
-  // Im YouTube-Modus läuft die Bedenkzeit als eigene Uhr ab dem Ziehen der Karte – egal, was das Video macht
   let roundStart = 0;
-  const ownClock = () => window.Music.mode === 'youtube';
   // Wie lange darf das aktuelle Lied laufen? (Sekunden oder Infinity)
   function thinkLimit(t) {
-    if (ownClock()) return settings.think === 'inf' ? Infinity : Number(settings.think);
     if (!source || !window.Music.isFull(source)) return t.dur || window.Music.CLIP;   // Hörprobe: 30 s
     if (settings.think === 'inf') return Infinity;
     return Math.max(5, Number(settings.think) || 30);
@@ -574,15 +557,15 @@
   window.Fx.onFrame((dt) => {
     if (currentScreen !== game || !source || phase === 'ready') return;
     const t = source.time();
-    const cur = ownClock() ? (Date.now() - roundStart) / 1000 : t.cur, limit = thinkLimit(t);
+    const cur = t.cur, limit = thinkLimit(t);
     const inf = limit === Infinity;
     const dur = inf ? (t.dur || 1) : limit;
     const p = Math.min(1, cur / dur);
     // Apple-Music-Player schreibt ggf. den Titel in die Medien-Steuerung -> regelmäßig überschreiben
     if (window.Music.isFull(source) && (msTimer += dt) > 1) { msTimer = 0; setMediaSession(); }
-    if (phase === 'playing' && !inf && !timeUp && cur >= limit && (ownClock() || window.Music.isFull(source))) {
+    if (phase === 'playing' && !inf && !timeUp && cur >= limit && window.Music.isFull(source)) {
       timeUp = true;
-      if (ownClock()) lockCard(); else source.pause();
+      source.pause();
       onEnded(); toast(`⏱ ${T('timeUp')}`);
     }
     if (phase === 'playing') {
@@ -595,7 +578,7 @@
         ['rg1', 'rg2', 'rg3'].forEach((id, i) => $(id).setAttribute('stop-color', PALETTE_HEX[(k + i * 3) % PALETTE_HEX.length]));
       }
       const left = inf ? Infinity : dur - cur;
-      const playing = ownClock() || !source.isPaused();
+      const playing = !source.isPaused();
       if (left <= 5.05 && left > 0.05 && playing) {
         const n = Math.ceil(left);
         if (n !== lastCount) {
@@ -619,7 +602,6 @@
     if (!source) return;
     timeUp = false; setExpired(false);
     window.Fx.freeze(false);
-    if (window.Music.isYouTube(source)) game.classList.add('yt-on');
     source.resume(); // direkt im Tipp-Ereignis, sonst blockiert der Browser den Ton
     window.Fx.Beat.playing = true;
   }
@@ -863,9 +845,8 @@
   const thinkBox = $('thinkSettings');
   function renderThink() {
     const connected = window.Music.fullSongs();
-    const isYt = window.Music.mode === 'youtube';
     thinkBox.classList.toggle('locked', !connected);
-    $('thinkBadge').textContent = isYt ? 'YouTube ✓' : connected ? 'Apple Music ✓' : T('onlyApple');
+    $('thinkBadge').textContent = connected ? 'Apple Music ✓' : T('onlyApple');
     $('thinkBadge').classList.toggle('on', connected);
     thinkBox.querySelectorAll('#thinkOptions button').forEach((b) => {
       const on = b.dataset.v === settings.think;
@@ -949,38 +930,6 @@
       appleInfo(T('failTitle'), T('failText'));
     }
   });
-
-  // ---------- Musikquelle wählen (Apple Music / YouTube) ----------
-  const ytModal = $('ytModal');
-  function renderSource() {
-    const m = window.Music.mode;
-    document.body.dataset.source = m;
-    document.querySelectorAll('.sp-options button').forEach((b) => {
-      const on = b.dataset.src === m; b.classList.toggle('on', on); b.setAttribute('aria-checked', on);
-    });
-    renderThink();
-  }
-  function pickSource(m) {
-    if (m === window.Music.mode) return;
-    if (m === 'youtube') {
-      ytModal.hidden = false;
-      gsap.fromTo(ytModal.firstElementChild, { scale: 0.7, opacity: 0, rotation: 3 }, { scale: 1, opacity: 1, rotation: 0, duration: D(0.45), ease: 'back.out(2.2)' });
-      gsap.fromTo('.yt-steps', { scale: 0.6 }, { scale: 1, duration: D(0.7), ease: 'elastic.out(1.2, 0.4)', delay: D(0.2) });
-      return;
-    }
-    window.Music.setMode('apple'); renderSource();
-  }
-  document.querySelector('.sp-options').addEventListener('click', (e) => {
-    const b = e.target.closest('button'); if (!b) return;
-    gsap.fromTo(b, { scale: 0.88 }, { scale: 1, duration: D(0.45), ease: 'elastic.out(1.2, 0.4)' });
-    pickSource(b.dataset.src);
-  });
-  $('btnYtOk').addEventListener('click', () => {
-    ytModal.hidden = true; window.Music.setMode('youtube'); renderSource();
-    window.Music.prepareYouTube().catch(() => toast(T('ytLoadFail')));
-    toast(`▶ ${T('ytChosen')}`);
-  });
-  $('btnYtCancel').addEventListener('click', () => { ytModal.hidden = true; });
 
   // ---------- Spiel beenden? ----------
   const qm = $('confirmModal');
@@ -1085,7 +1034,7 @@
   }
   function enterOnline(role) {
     online = true;
-    saved = { mode: window.Music.mode, goal: GOAL, think: settings.think };
+    saved = { goal: GOAL, think: settings.think };
     document.body.classList.toggle('online-host', role === 'host');
     document.body.classList.toggle('online-client', role === 'client');
   }
@@ -1095,7 +1044,7 @@
     document.body.classList.remove('online-host', 'online-client');
     game.classList.remove('spectator'); soundHelp(false);
     $('onlineBox').hidden = true; $('btnGo').disabled = false; window.YearFilter.refresh();
-    if (saved) { window.Music.mode = saved.mode; GOAL = saved.goal; settings.think = saved.think; saved = null; renderSource(); renderGoal(); renderThink(); }
+    if (saved) { GOAL = saved.goal; settings.think = saved.think; saved = null; renderGoal(); renderThink(); }
   }
   $('btnOnline').addEventListener('click', openOnline);
   $('btnOnClose').addEventListener('click', () => { if (ON.role === 'client') leaveOnline(); om.hidden = true; });
@@ -1165,7 +1114,7 @@
   setPhase('ready');
   applySettings();
   renderAppleBtn();
-  renderSource();
+  renderThink();
   onlineTexts();
   animateStart();
   store.refresh().then(renderPremium).catch((e) => console.warn(e));

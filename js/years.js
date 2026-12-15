@@ -103,32 +103,8 @@ window.YearFilter = (function () {
     min = Math.min(...years); max = Math.max(...years);
     from = clamp(saved[0] === null ? min : saved[0], min, max);
     to = clamp(saved[1] === null ? max : saved[1], from, max);
-    mark('ytApple', window.Music.ytWithApple);
-    // Mit verbundenem Apple Music laufen diese Lieder ganz – dann passt der Hörproben-Hinweis nicht
-    $('ytApple').querySelector('.ls-hint').hidden = window.Music.appleMusic.isConnected();
-    mark('ytMiddle', window.Music.ytMiddle);
     render();
   }
-
-  // Ja/Nein-Schalter: die gewählte Seite hervorheben
-  function mark(id, on) {
-    $(id).querySelectorAll('button').forEach((b) => {
-      const sel = (b.dataset.v === '1') === on;
-      b.classList.toggle('on', sel); b.setAttribute('aria-checked', sel);
-    });
-  }
-  $('ytMiddle').addEventListener('click', (e) => {
-    const b = e.target.closest('button'); if (!b) return;
-    window.Music.setYtMiddle(b.dataset.v === '1');
-    mark('ytMiddle', window.Music.ytMiddle);
-  });
-
-  // ---------- YouTube: Lieder ohne Video über Apple dazunehmen ----------
-  $('ytApple').addEventListener('click', (e) => {
-    const b = e.target.closest('button'); if (!b) return;
-    window.Music.setYtWithApple(b.dataset.v === '1');
-    update();
-  });
 
   // ---------- Reiter ----------
   const tabs = [...document.querySelectorAll('.lobby-tabs button')];
@@ -142,10 +118,9 @@ window.YearFilter = (function () {
   tabs.forEach((b) => b.addEventListener('click', () => openTab(b.dataset.tab)));
 
   return {
-    // Beim Öffnen der Lobby: Grenzen aus den spielbaren Liedern (je nach Musikquelle) bestimmen
+    // Beim Öffnen der Lobby: Grenzen aus den spielbaren Liedern bestimmen
     open(list) {
       getSongs = list;
-      $('ytApple').hidden = $('ytMiddle').hidden = window.Music.mode !== 'youtube';
       openTab('players');
       update();
     },

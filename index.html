@@ -2,8 +2,6 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <!-- YouTube verlangt die Absender-Adresse, sonst "Fehler bei der Konfiguration des Videoplayers" -->
-  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
   <title>GERHIT</title>
   <meta name="theme-color" content="#000000">
@@ -41,13 +39,6 @@
     </div>
     <button id="btnStart" class="btn btn-big glow-gold">Spiel starten</button>
     <button id="btnOnline" class="btn btn-online" aria-haspopup="dialog">🌐 Online spielen</button>
-    <div class="source-pick" role="radiogroup" aria-label="Musik abspielen über">
-      <span class="sp-label">Musik über</span>
-      <div class="sp-options">
-        <button data-src="apple" role="radio"><span class="sp-ico am">♫</span>Apple Music</button>
-        <button data-src="youtube" role="radio"><span class="sp-ico yt">▶</span>YouTube</button>
-      </div>
-    </div>
     <button id="btnApple" class="btn btn-apple">
       <span class="am-icon" aria-hidden="true">♫</span>
       <span class="am-text"><small id="appleSmall">Ganze Lieder hören</small><b id="appleLabel">Mit Apple Music verbinden</b></span>
@@ -125,22 +116,6 @@
         <p class="yr-count" id="yrCount" aria-live="polite"></p>
         <p class="yr-deck-note" id="yrDeckNote" hidden></p>
       </div>
-      <div class="lobby-settings" id="ytApple" hidden>
-        <div class="ls-head">Lieder ohne Video über Apple einbinden?</div>
-        <div class="think-options" role="radiogroup" aria-label="Lieder ohne Video über Apple einbinden">
-          <button data-v="1" role="radio">Ja</button>
-          <button data-v="0" role="radio">Nein</button>
-        </div>
-        <p class="ls-hint">Diese Lieder laufen als 30-Sekunden-Hörprobe.</p>
-      </div>
-      <div class="lobby-settings" id="ytMiddle" hidden>
-        <div class="ls-head">Anfang überspringen?</div>
-        <div class="think-options" role="radiogroup" aria-label="Anfang überspringen">
-          <button data-v="1" role="radio">Ja</button>
-          <button data-v="0" role="radio">Nein</button>
-        </div>
-        <p class="ls-hint">Bei Ja startet das Video dort, wo die Apple-Music-Hörprobe beginnt.</p>
-      </div>
     </div>
     <div class="spacer"></div>
     <button id="btnGo" class="btn btn-big glow-gold">Los geht's</button>
@@ -193,8 +168,6 @@
             </div>
           </div>
         </div>
-        <!-- YouTube-Player: sichtbar, solange ein YouTube-Lied läuft -->
-        <div class="yt-box" id="ytBox"><div id="ytPlayer"></div></div>
         <div class="countdown" id="countdown" aria-live="polite"></div>
         <div class="result" id="result" aria-live="polite"></div>
       </div>
@@ -252,18 +225,6 @@
       <small>Der aktuelle Spielstand geht verloren.</small>
       <button id="btnQuitYes" class="btn btn-big glow-red">Ja, beenden</button>
       <button id="btnQuitNo" class="btn glow-green">Weiterspielen</button>
-    </div>
-  </div>
-
-  <!-- ===== YouTube-Warnung ===== -->
-  <div class="modal" id="ytModal" hidden>
-    <div class="modal-box yt-warn">
-      <div class="modal-emoji">⚠️</div>
-      <h3>Achtung</h3>
-      <small>Bei YouTube muss <b>ein anderer Spieler für dich das Handy halten</b>, denn dort werden der Interpret und der Song angezeigt.</small>
-      <div class="yt-steps">📱 ➜ 🙈 ➜ 🎶</div>
-      <button id="btnYtOk" class="btn btn-big glow-red">Verstanden – YouTube nutzen</button>
-      <button id="btnYtCancel" class="btn glow-blue">Lieber Apple Music</button>
     </div>
   </div>
 
