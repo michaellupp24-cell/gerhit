@@ -1,4 +1,4 @@
-// GERMAN HIT – Spielablauf und Animationen (GSAP)
+// GERHIT – Spielablauf und Animationen (GSAP)
 (function () {
   const $ = (id) => document.getElementById(id);
   const COLORS = window.RUSHIT_COLORS;
@@ -268,7 +268,7 @@
   function setMediaSession() {
     if (!('mediaSession' in navigator)) return;
     try {
-      navigator.mediaSession.metadata = new MediaMetadata({ title: 'GERMAN HIT – ?', artist: 'GERMAN HIT', album: 'GERMAN HIT', artwork: [{ src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }] });
+      navigator.mediaSession.metadata = new MediaMetadata({ title: 'GERHIT – ?', artist: 'GERHIT', album: 'GERHIT', artwork: [{ src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }] });
       navigator.mediaSession.setActionHandler('play', () => togglePause(false));
       navigator.mediaSession.setActionHandler('pause', () => togglePause(true));
       ['nexttrack', 'previoustrack', 'seekbackward', 'seekforward'].forEach((a) => { try { navigator.mediaSession.setActionHandler(a, null); } catch (e) {} });
@@ -282,7 +282,7 @@
       const svg = await fetch('logo.svg').then((r) => r.text());
       $('logo').innerHTML = svg;
       window.I18n.apply(); // Schriftband im Logo
-    } catch (e) { $('logo').textContent = 'GERMAN HIT'; $('logo').style.fontSize = '3rem'; }
+    } catch (e) { $('logo').textContent = 'GERHIT'; $('logo').style.fontSize = '3rem'; }
     logoLetters = gsap.utils.toArray('#logo #word text');
   }
   async function animateStart() {
@@ -779,7 +779,7 @@
     if (deckEl.children.length) gsap.fromTo(deckEl.lastElementChild, { y: -14 }, { y: -(deckEl.children.length - 1) * 3, duration: 0.6, ease: 'bounce.out', repeat: 1, repeatDelay: 0.6 });
   }
 
-  // Werbung NUR nach Spielende (nur App-Store-Version ohne GERMAN HIT Premium), nie mitten im Spiel.
+  // Werbung NUR nach Spielende (nur App-Store-Version ohne GERHIT Premium), nie mitten im Spiel.
   // Sie kommt, wenn man den Endbildschirm verlässt ("Neu mischen" / "Zum Start"),
   // damit Rangliste und Siegerehrung vorher in Ruhe zu sehen sind. Einmal pro Spiel.
   let adPending = false, adRunning = false;
@@ -1128,7 +1128,7 @@
   $('btnOlShare').addEventListener('click', async () => {
     const text = T('onShareText', { code: ON.code }), url = location.href.split('#')[0];
     try {
-      if (navigator.share) await navigator.share({ title: 'GERMAN HIT', text, url });
+      if (navigator.share) await navigator.share({ title: 'GERHIT', text, url });
       else { await navigator.clipboard.writeText(`${text} ${url}`); toast(T('onCopied')); }
     } catch (e) { /* abgebrochen */ }
   });

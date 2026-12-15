@@ -1,4 +1,4 @@
-// GERMAN HIT – Online zusammen spielen (Lobby mit Code).
+// GERHIT – Online zusammen spielen (Lobby mit Code).
 // Verbindung: PeerJS (WebRTC, direkt von Handy zu Handy). Wer die Lobby erstellt, ist "Host":
 // Alle anderen verbinden sich mit ihm, er leitet die Spielzüge an alle weiter.
 // Es wird KEINE Musik übertragen – jedes Handy spielt das Lied selbst ab (wie im normalen Spiel).

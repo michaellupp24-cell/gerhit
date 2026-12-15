@@ -1,4 +1,4 @@
-// GERMAN HIT – Eigene Kartendecks (GERMAN HIT Premium).
+// GERHIT – Eigene Kartendecks (GERHIT Premium).
 // Man stellt aus den VORHANDENEN Karten ein eigenes Deck zusammen. Bewusst nur Karten
 // (Titel, Interpret, Jahr) – im Editor wird KEINE Musik abgespielt, und gespielt wird das
 // Deck immer gemischt. So verkauft Premium keinen Musikzugang: Alle Lieder sind auch ohne

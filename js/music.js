@@ -1,4 +1,4 @@
-// Musikquellen für GERMAN HIT. Jede Quelle hat dieselbe Schnittstelle:
+// Musikquellen für GERHIT. Jede Quelle hat dieselbe Schnittstelle:
 //   start(song) -> Promise, pause(), resume(), replay(), stop(),
 //   isPaused(), time() -> {cur, dur}, analyser (oder null), onEnded (Callback)
 // Aktuell: Apple-Hörproben. Später für den App Store: eine "MusicKitSource" mit derselben Schnittstelle ergänzen
@@ -106,7 +106,7 @@
     }).then(async () => {
       await window.MusicKit.configure({
         developerToken: CFG.musicKitDeveloperToken,
-        app: { name: CFG.appName || 'GERMAN HIT', build: CFG.appBuild || '1.0.0' }
+        app: { name: CFG.appName || 'GERHIT', build: CFG.appBuild || '1.0.0' }
       });
       mk = window.MusicKit.getInstance();
       return mk;

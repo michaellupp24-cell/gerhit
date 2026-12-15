@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" role="img" aria-label="GERMAN HIT">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" role="img" aria-label="GERHIT">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Bowlby+One&amp;family=Rubik:wght@800&amp;display=swap');
-    .L { font-family: 'Bowlby One', 'Arial Black', sans-serif; font-size: 124px; text-anchor: middle; }
+    .L { font-family: 'Bowlby One', 'Arial Black', sans-serif; font-size: 204px; text-anchor: middle; }
     .sub { font-family: 'Rubik', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: 6px; text-anchor: middle; }
   </style>
   <defs>
@@ -37,15 +37,12 @@
     </filter>
     <!-- Buchstaben einmal definieren, mehrfach verwenden -->
     <g id="word">
-      <text class="L" x="116" y="270">G</text>
-      <text class="L" x="212" y="270">E</text>
-      <text class="L" x="308" y="270">R</text>
-      <text class="L" x="404" y="270">M</text>
-      <text class="L" x="500" y="270">A</text>
-      <text class="L" x="596" y="270">N</text>
-      <text class="L" x="732" y="270">H</text>
-      <text class="L" x="808" y="270">I</text>
-      <text class="L" x="884" y="270">T</text>
+      <text class="L" x="140" y="292">G</text>
+      <text class="L" x="306" y="292">E</text>
+      <text class="L" x="467" y="292">R</text>
+      <text class="L" x="630" y="292">H</text>
+      <text class="L" x="762" y="292">I</text>
+      <text class="L" x="880" y="292">T</text>
     </g>
     <clipPath id="wordClip"><use href="#word"/></clipPath>
     <path id="boltShape" d="M612 92 L520 238 L578 238 L536 372 L668 196 L604 196 L652 92 Z"/>
@@ -78,8 +75,8 @@
     <use href="#word" fill="url(#fill)"/>
     <rect x="0" y="60" width="1000" height="260" fill="url(#gloss)" clip-path="url(#wordClip)"/>
 
-    <!-- Blitz zwischen GERMAN und HIT -->
-    <g id="boltWrap"><g transform="translate(666 214) scale(.36) rotate(12) translate(-594 -232)">
+    <!-- Blitz zwischen GER und HIT -->
+    <g id="boltWrap"><g transform="translate(548 92) scale(.36) rotate(12) translate(-594 -232)">
     <use href="#boltShape" fill="#ff6a00" filter="url(#glow)" opacity=".9"/>
     <use href="#boltShape" fill="#12002a" stroke="#12002a" stroke-width="22" stroke-linejoin="round" transform="translate(6 8)"/>
     <use href="#boltShape" fill="url(#bolt)" stroke="#12002a" stroke-width="12" stroke-linejoin="round"/>

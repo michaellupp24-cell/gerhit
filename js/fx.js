@@ -227,7 +227,7 @@
         ] }]
       };
     });
-    const data = { v: '5.7.4', fr: FR, ip: 0, op: OP, w: W, h: H, nm: 'GERMAN HIT Equalizer', ddd: 0, assets: [], layers };
+    const data = { v: '5.7.4', fr: FR, ip: 0, op: OP, w: W, h: H, nm: 'GERHIT Equalizer', ddd: 0, assets: [], layers };
     if (!window.lottie) return;
     eqAnim = window.lottie.loadAnimation({ container, renderer: 'svg', loop: true, autoplay: false, animationData: data });
   }

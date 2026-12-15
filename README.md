@@ -1,4 +1,4 @@
-# GERMAN HIT – Das Musik-Ratespiel mit Deutschrap
+# GERHIT – Das Musik-Ratespiel mit Deutschrap
 
 Ein Handy liegt in der Mitte, ein Deutschrap-Song läuft, alle raten Titel, Interpret und Jahr. Danach wird die Karte aufgedeckt.
 

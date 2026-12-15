@@ -1,4 +1,4 @@
-// GERMAN HIT – kurzer 808-Kick mit Hi-Hat-Klick beim Drücken auf Knöpfe und Karten (wird erzeugt, keine Tondatei)
+// GERHIT – kurzer 808-Kick mit Hi-Hat-Klick beim Drücken auf Knöpfe und Karten (wird erzeugt, keine Tondatei)
 (function () {
   let ctx = null;
   function plop() {

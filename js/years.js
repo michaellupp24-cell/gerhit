@@ -1,4 +1,4 @@
-// GERMAN HIT – Filter nach Erscheinungsjahr (Regler mit zwei Griffen im Reiter "Jahre")
+// GERHIT – Filter nach Erscheinungsjahr (Regler mit zwei Griffen im Reiter "Jahre")
 window.YearFilter = (function () {
   const $ = (id) => document.getElementById(id);
   const track = $('yrTrack'), fill = $('yrFill');

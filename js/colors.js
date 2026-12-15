@@ -1,4 +1,4 @@
-// Die 10 Farbfamilien der GERMAN HIT-Karten: Verlauf von hell (oben) nach dunkel (unten).
+// Die 10 Farbfamilien der GERHIT-Karten: Verlauf von hell (oben) nach dunkel (unten).
 window.RUSHIT_COLORS = {
   gruen:  { name: 'Grün',   light: '#b7e35a', dark: '#1d6b3c', glow: '#7ed957' },
   blau:   { name: 'Blau',   light: '#8fd3f7', dark: '#0b3a8f', glow: '#3fa4ff' },

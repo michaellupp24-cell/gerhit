@@ -1,4 +1,4 @@
-// GERMAN HIT – Schnittstelle zum App Store: Premium-Kauf und Werbung.
+// GERHIT – Schnittstelle zum App Store: Premium-Kauf und Werbung.
 // Im Browser gibt es sie nicht: dann läuft keine Werbung und man kann nichts kaufen.
 // Die App-Store-Hülle muss vor diesem Skript (oder spätestens vor dem ersten Zug) bereitstellen:
 //   window.RUSHIT_STORE = {
