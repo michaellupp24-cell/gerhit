@@ -26,9 +26,6 @@
       <stop offset="0" stop-color="#ff2bd6"/>
       <stop offset="1" stop-color="#7a3cff"/>
     </linearGradient>
-    <radialGradient id="cherry" cx=".35" cy=".3" r=".75">
-      <stop offset="0" stop-color="#ff7a7a"/><stop offset=".55" stop-color="#e0182d"/><stop offset="1" stop-color="#7a0010"/>
-    </radialGradient>
     <filter id="glow" x="-20%" y="-40%" width="140%" height="180%">
       <feGaussianBlur stdDeviation="16"/>
     </filter>
@@ -83,15 +80,14 @@
     <path d="M612 92 L520 238 L548 238 L626 108 Z" fill="#fff" opacity=".55"/>
     </g></g>
 
-    <!-- Kirschen links oben am R -->
-    <g transform="translate(58 70) rotate(-18)">
-      <path d="M38 -40 Q30 -14 16 8 M38 -40 Q50 -12 58 10" stroke="#2f8f3a" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <path d="M38 -40 C55 -62 85 -60 96 -44 C78 -36 56 -36 38 -40Z" fill="#2aa9c9" stroke="#0f5f78" stroke-width="3"/>
-      <circle cx="16" cy="22" r="22" fill="url(#cherry)" stroke="#12002a" stroke-width="4"/>
-      <circle cx="60" cy="26" r="20" fill="url(#cherry)" stroke="#12002a" stroke-width="4"/>
-      <ellipse cx="8" cy="12" rx="6" ry="4" fill="#fff" opacity=".8"/>
-      <ellipse cx="53" cy="17" rx="5" ry="3.5" fill="#fff" opacity=".8"/>
-    </g>
+    <!-- Krone auf dem G -->
+    <g id="crownWrap"><g transform="translate(96 92) rotate(-16)" stroke-linejoin="round">
+      <path d="M-52 34 L-62 -24 L-30 4 L0 -44 L30 4 L62 -24 L52 34 Z" fill="#12002a" stroke="#12002a" stroke-width="20" transform="translate(5 6)"/>
+      <path d="M-52 34 L-62 -24 L-30 4 L0 -44 L30 4 L62 -24 L52 34 Z" fill="url(#bolt)" stroke="#12002a" stroke-width="9"/>
+      <path d="M-50 20 L50 20" stroke="#12002a" stroke-width="5"/>
+      <g stroke="#12002a" stroke-width="5"><circle cx="-62" cy="-28" r="9" fill="#ff4058"/><circle cx="0" cy="-50" r="11" fill="#22d3ff"/><circle cx="62" cy="-28" r="9" fill="#ff4058"/></g>
+      <path d="M-50 -2 L-44 12" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".75"/>
+    </g></g>
 
     <!-- Funken & Noten -->
     <g fill="#ffd21f">

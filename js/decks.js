@@ -12,6 +12,8 @@ window.Decks = (function () {
   const keyOf = (s) => (s.appleId ? 'a:' + s.appleId : 'y:' + s.yt);
   const all = () => window.RUSHIT_SONGS || [];
 
+  const shown = (n) => (n > 100 ? '100+' : n); // große Decks nur grob anzeigen, sonst verrät die Zahl, wie viele Lieder es gibt
+
   let decks = [];
   try { const d = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(d)) decks = d; } catch (e) {}
   let activeId = localStorage.getItem(ACTIVE) || '';
@@ -47,7 +49,7 @@ window.Decks = (function () {
   }
   const row = (r, on, lock, tools) => `<div class="deck-row${on ? ' on' : ''}${lock ? ' locked' : ''}">
       <button class="deck-pick" ${r.id != null ? `data-id="${esc(r.id)}" role="radio" aria-checked="${on}"` : `data-edit="${esc(r.edit)}"`} ${lock ? 'disabled' : ''}>
-        <b>${esc(r.name)}</b><small>${T('deckCards', { n: r.n })}</small></button>${tools}
+        <b>${esc(r.name)}</b>${r.n < Infinity ? `<small>${T('deckCards', { n: shown(r.n) })}</small>` : ''}</button>${tools}
     </div>`;
 
   function render() { renderManage(); renderPick(); }
@@ -71,7 +73,6 @@ window.Decks = (function () {
   }
   $('btnDecks').addEventListener('click', () => {
     renderManage(); manage.hidden = false;
-    if (window.gsap) window.gsap.fromTo(manage.firstElementChild, { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: 'back.out(2)' });
   });
   $('btnDecksClose').addEventListener('click', () => { manage.hidden = true; });
   manage.addEventListener('click', (e) => { if (e.target === manage) manage.hidden = true; });
@@ -94,7 +95,7 @@ window.Decks = (function () {
   function renderPick() {
     const has = premium(), d = active();
     $('deckPickHead').textContent = '🃏 ' + T('deckPickHead');
-    const rows = [{ id: '', name: T('deckAll'), n: getSongs().length }]
+    const rows = [{ id: '', name: T('deckAll'), n: Infinity }] // Gesamtzahl der Lieder bewusst nicht anzeigen
       .concat(allDecks().map((x) => ({ id: x.id, name: x.name, n: playableIn(x) })));
     $('deckPickList').innerHTML = rows.map((r) => row(r, (d ? d.id : '') === r.id, r.id !== '' && (!has || r.n < MIN), '')).join('');
     $('deckPickHint').textContent = !has ? T('deckLocked') : allDecks().length ? T('deckShuffled') : T('deckNone');
@@ -126,7 +127,6 @@ window.Decks = (function () {
     $('deckChips').innerHTML = [0, ...decs].map((v) => `<button data-dec="${v}">${v ? v + '–' + String(v + 9).slice(2) : T('deckAllChip')}</button>`).join('');
     modal.hidden = false;
     renderCards();
-    if (window.gsap) window.gsap.fromTo(modal.firstElementChild, { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: 'back.out(2)' });
   }
   const visible = () => {
     const q = query.trim().toLowerCase().replace(/ё/g, 'е');
@@ -148,7 +148,7 @@ window.Decks = (function () {
   }
   function renderCount() {
     const n = chosen.size;
-    $('deckCount').textContent = T('deckChosen', { n });
+    $('deckCount').textContent = T('deckChosen', { n: shown(n) });
     $('deckSave').disabled = n < MIN;
     $('deckMin').textContent = n < MIN ? T('deckMin', { n: MIN }) : '';
   }

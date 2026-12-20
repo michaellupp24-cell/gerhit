@@ -16,17 +16,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=PT+Serif:wght@700&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=48">
+  <link rel="stylesheet" href="css/style.css?v=51">
 </head>
 <body>
-  <!-- Hintergrund: Neon-Nebel + schwebende Deutschrap-Motive (Canvas) -->
+  <!-- Hintergrund, von hinten nach vorne: Straßenbild (Menü), Neon-Nebel, Bühne mit Skyline, schwebende Motive, Licht -->
+  <div id="bgArt" aria-hidden="true"></div>
   <canvas id="aurora" aria-hidden="true"></canvas>
-  <!-- Volkskunst-Muster: liegt fest über dem ganzen Fenster, auf allen Bildschirmen -->
-  <div class="bg-pattern chochloma-bg" aria-hidden="true"></div>
   <canvas id="disco" aria-hidden="true"></canvas>
   <canvas id="particles" aria-hidden="true"></canvas>
-  <div id="beatGlow" aria-hidden="true"></div>
-  <div id="strobe" aria-hidden="true"></div>
+  <div id="dim" aria-hidden="true"></div>
+  <div id="flash" aria-hidden="true"></div>
+  <div id="rays" aria-hidden="true"><i></i></div>
+  <!-- Funken und Konfetti: über allem, nur sichtbar solange etwas fliegt -->
+  <canvas id="sparks" aria-hidden="true"></canvas>
 
   <!-- ===== Startbildschirm ===== -->
   <section id="screenStart" class="screen active">
@@ -35,7 +37,7 @@
     <h1 class="logo" id="logo" aria-label="GERHIT – Deutschrap"></h1>
     <p class="tagline">Das Musik-Ratespiel</p>
     <div class="start-deck" aria-hidden="true">
-      <div class="mini-card back"></div><div class="mini-card back"></div><div class="mini-card back"></div>
+      <div class="mini-card back"></div><div class="mini-card back"></div><div class="mini-card back"></div><div class="mini-card back"></div><div class="mini-card back"><i class="holo"></i></div>
     </div>
     <button id="btnStart" class="btn btn-big glow-gold">Spiel starten</button>
     <button id="btnOnline" class="btn btn-online" aria-haspopup="dialog">🌐 Online spielen</button>
@@ -133,21 +135,28 @@
     <div class="stage">
       <!-- Stapel -->
       <div class="deck" id="deck" role="button" tabindex="0" aria-label="Karte ziehen"></div>
-      
+      <!-- Ablage für falsch eingeordnete Karten -->
+      <div class="discard" id="discard" aria-hidden="true"></div>
+
       <!-- Aktive Karte -->
       <div class="active-wrap" id="activeWrap">
         <div class="card-glow" id="cardGlow" aria-hidden="true"></div>
+        <div class="burst-ring" id="burstRing" aria-hidden="true"></div>
+        <div class="card-shadow" id="cardShadow" aria-hidden="true"></div>
         <div class="card big" id="activeCard">
           <div class="card-inner" id="cardInner">
             <div class="face back">
-              <div class="panel chochloma-bg">
+              <div class="panel">
+                <i class="holo" aria-hidden="true"></i>
                 <div class="qmark-wrap">
+                  <canvas class="viz" id="viz" width="360" height="360" aria-hidden="true"></canvas>
+                  <div class="vinyl" aria-hidden="true"></div>
                   <svg class="ring" id="ring" viewBox="0 0 220 220" aria-hidden="true">
                     <defs>
                       <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
-                        <stop id="rg1" offset="0%" stop-color="#f58a8a"/>
-                        <stop id="rg2" offset="50%" stop-color="#fdeaa2"/>
-                        <stop id="rg3" offset="100%" stop-color="#8fd3f7"/>
+                        <stop id="rg1" offset="0%" stop-color="#ffb12b"/>
+                        <stop id="rg2" offset="50%" stop-color="#ff4058"/>
+                        <stop id="rg3" offset="100%" stop-color="#3fd7ed"/>
                       </linearGradient>
                     </defs>
                     <circle class="ring-track" cx="110" cy="110" r="96"/>
@@ -157,6 +166,7 @@
                   <span class="expired-label">⏱<b>Abgelaufen</b></span>
                   <span class="broken-label">⚠<b>Fehler</b></span>
                 </div>
+                <i class="gloss" aria-hidden="true"></i>
               </div>
             </div>
             <div class="face front" id="cardFront">
@@ -164,6 +174,7 @@
                 <div class="f-title" id="fTitle"></div>
                 <div class="f-year" id="fYear"></div>
                 <div class="f-artist" id="fArtist"></div>
+                <i class="gloss" aria-hidden="true"></i>
               </div>
             </div>
           </div>
@@ -204,11 +215,14 @@
       <button id="btnVoteUp" class="vote-btn" aria-pressed="false">👍</button>
       <button id="btnVoteDown" class="vote-btn" aria-pressed="false">👎</button>
     </div>
+    <!-- Spielerwechsel: nur Licht, nimmt keine Klicks an -->
+    <div class="turn-banner" id="turnBanner" aria-hidden="true"><span></span></div>
+    <div class="light-streak" id="lightStreak" aria-hidden="true"></div>
   </section>
 
   <!-- ===== Ende ===== -->
   <section id="screenEnd" class="screen">
-    <div class="trophy" id="trophy" aria-hidden="true">🏆</div>
+    <div class="trophy" id="trophy" aria-hidden="true"></div>
     <h2 class="end-title" id="endTitle">Stopp!<br><small>Der Stapel ist leer</small></h2>
     <p class="end-text" id="endText"></p>
     <ol class="ranking" id="ranking"></ol>
@@ -358,18 +372,28 @@
   <div class="modal" id="settingsModal" hidden>
     <div class="modal-box">
       <h3>Einstellungen</h3>
-      <label class="switch-row">
-        <span id="lblReduced">Weniger Animationen</span>
-        <input type="checkbox" id="optReduced">
-        <span class="switch" aria-hidden="true"></span>
-      </label>
-      <label class="switch-row">
-        <span id="lblSound">Button-Töne</span>
-        <input type="checkbox" id="optSound">
-        <span class="switch" aria-hidden="true"></span>
-      </label>
-      <div class="lang-head" id="lblLang">Sprache</div>
-      <div class="lang-options" id="langOptions" role="radiogroup" aria-labelledby="lblLang"></div>
+      <div class="settings-scroll">
+        <label class="switch-row">
+          <span id="lblReduced">Weniger Animationen</span>
+          <input type="checkbox" id="optReduced">
+          <span class="switch" aria-hidden="true"></span>
+        </label>
+        <div class="fx-level" id="fxLevel">
+          <div class="lang-head" id="lblFx">Animationsstufe</div>
+          <div class="think-options" id="fxOptions" role="radiogroup" aria-labelledby="lblFx">
+            <button data-v="soft" role="radio"></button>
+            <button data-v="normal" role="radio"></button>
+            <button data-v="party" role="radio"></button>
+          </div>
+        </div>
+        <label class="switch-row">
+          <span id="lblSound">Button-Töne</span>
+          <input type="checkbox" id="optSound">
+          <span class="switch" aria-hidden="true"></span>
+        </label>
+        <div class="lang-head" id="lblLang">Sprache</div>
+        <div class="lang-options" id="langOptions" role="radiogroup" aria-labelledby="lblLang"></div>
+      </div>
       <button id="btnSettingsClose" class="btn glow-gold">Fertig</button>
     </div>
   </div>
@@ -377,22 +401,20 @@
   <audio id="audio" preload="auto" playsinline></audio>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie_light.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-  <script src="js/config.js?v=46"></script>
-  <script src="js/songs.js?v=46"></script>
-  <script src="js/i18n.js?v=46"></script>
-  <script src="js/colors.js?v=46"></script>
-  <script src="js/chochloma.js?v=46"></script>
-  <script src="js/music.js?v=46"></script>
-  <script src="js/fx.js?v=49"></script>
-  <script src="js/disco.js?v=49"></script>
-  <script src="js/years.js?v=46"></script>
-  <script src="js/store.js?v=46"></script>
-  <script src="js/decks.js?v=46"></script>
+  <script src="js/config.js?v=51"></script>
+  <script src="js/songs.js?v=51"></script>
+  <script src="js/i18n.js?v=51"></script>
+  <script src="js/colors.js?v=51"></script>
+  <script src="js/music.js?v=51"></script>
+  <script src="js/fx.js?v=51"></script>
+  <script src="js/disco.js?v=51"></script>
+  <script src="js/motion.js?v=51"></script>
+  <script src="js/years.js?v=51"></script>
+  <script src="js/store.js?v=51"></script>
+  <script src="js/decks.js?v=51"></script>
   <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
-  <script src="js/online.js?v=46"></script>
-  <script src="js/app.js?v=46"></script>
-  <script src="js/plop.js?v=47"></script>
+  <script src="js/online.js?v=51"></script>
+  <script src="js/app.js?v=51"></script>
+  <script src="js/plop.js?v=51"></script>
 </body>
 </html>

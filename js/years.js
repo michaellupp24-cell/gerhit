@@ -35,7 +35,7 @@ window.YearFilter = (function () {
     roll($('yrFromNum'), from);
     roll($('yrToNum'), to);
     const n = songs.filter(inRange).length;
-    $('yrCount').textContent = n ? window.I18n.t('count', { n, all: songs.length }) : window.I18n.t('noSongs');
+    $('yrCount').textContent = n ? '' : window.I18n.t('noSongs'); // Anzahl der Lieder bewusst nicht anzeigen
     $('yrCount').classList.toggle('empty', !n);
     // Eigenes Deck (Premium) aktiv? Dann gilt der Jahresfilter nicht.
     const own = window.Decks && window.Decks.active();

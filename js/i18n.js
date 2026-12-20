@@ -26,6 +26,10 @@ window.I18n = (function () {
     start: ['Spiel starten', 'Start game', 'Начать игру', 'Почати гру', 'Inizia partita', 'Empezar partida', '开始游戏', 'ゲーム開始', 'Oyunu başlat', 'Lancer la partie'],
     settings: ['Einstellungen', 'Settings', 'Настройки', 'Налаштування', 'Impostazioni', 'Ajustes', '设置', '設定', 'Ayarlar', 'Réglages'],
     reduced: ['Weniger Animationen', 'Fewer animations', 'Меньше анимаций', 'Менше анімацій', 'Meno animazioni', 'Menos animaciones', '减少动画', 'アニメーションを減らす', 'Daha az animasyon', 'Moins d’animations'],
+    fxLevel: ['Animationsstufe', 'Animation level', 'Уровень анимации', 'Рівень анімації', 'Livello di animazione', 'Nivel de animación', '动画强度', 'アニメーションの強さ', 'Animasyon düzeyi', 'Niveau d’animation'],
+    fxSoft: ['Dezent', 'Subtle', 'Мягко', 'М’яко', 'Discreto', 'Sutil', '柔和', 'ひかえめ', 'Sade', 'Discret'],
+    fxNormal: ['Normal', 'Normal', 'Обычно', 'Звичайно', 'Normale', 'Normal', '标准', '標準', 'Normal', 'Normal'],
+    fxParty: ['Party', 'Party', 'Вечеринка', 'Вечірка', 'Festa', 'Fiesta', '派对', 'パーティー', 'Parti', 'Fête'],
     sound: ['Button-Töne', 'Button sounds', 'Звуки кнопок', 'Звуки кнопок', 'Suoni dei pulsanti', 'Sonidos de botones', '按键音', 'ボタン音', 'Düğme sesleri', 'Sons des boutons'],
     language: ['Sprache', 'Language', 'Язык', 'Мова', 'Lingua', 'Idioma', '语言', '言語', 'Dil', 'Langue'],
     done: ['Fertig', 'Done', 'Готово', 'Готово', 'Fatto', 'Listo', '完成', '完了', 'Tamam', 'Terminé'],
@@ -128,7 +132,6 @@ window.I18n = (function () {
     yearsQ: ['Aus welchen Jahren sollen die Lieder sein?', 'Which years should the songs be from?', 'Песни каких лет?', 'Пісні яких років?', 'Di quali anni devono essere le canzoni?', '¿De qué años quieres las canciones?', '选择歌曲年份', '何年の曲にしますか？', 'Şarkılar hangi yıllardan olsun?', 'De quelles années, les chansons ?'],
     from: ['Von', 'From', 'С', 'З', 'Da', 'Desde', '从', '開始', 'Başlangıç', 'De'],
     to: ['Bis', 'To', 'По', 'По', 'A', 'Hasta', '到', '終了', 'Bitiş', 'À'],
-    count: ['{n} von {all} Liedern', '{n} of {all} songs', '{n} из {all} песен', '{n} з {all} пісень', '{n} di {all} canzoni', '{n} de {all} canciones', '{all} 首中的 {n} 首', '{all}曲中{n}曲', '{all} şarkıdan {n}', '{n} chansons sur {all}'],
     noSongs: ['Keine Lieder in diesem Zeitraum', 'No songs in this period', 'Нет песен за этот период', 'Немає пісень за цей період', 'Nessuna canzone in questo periodo', 'No hay canciones en ese periodo', '该时段没有歌曲', 'この期間の曲はありません', 'Bu dönemde şarkı yok', 'Aucune chanson sur cette période'],
     yes: ['Ja', 'Yes', 'Да', 'Так', 'Sì', 'Sí', '是', 'はい', 'Evet', 'Oui'],
     no: ['Nein', 'No', 'Нет', 'Ні', 'No', 'No', '否', 'いいえ', 'Hayır', 'Non'],
@@ -157,7 +160,7 @@ window.I18n = (function () {
     timeUp: ['Zeit ist um!', 'Time’s up!', 'Время вышло!', 'Час вийшов!', 'Tempo scaduto!', '¡Se acabó el tiempo!', '时间到！', '時間切れ！', 'Süre doldu!', 'Temps écoulé !'],
     fullBad: ['Ganzes Lied nicht verfügbar – spiele die Hörprobe', 'Full song unavailable – playing the preview', 'Песня целиком недоступна – играет отрывок', 'Повна пісня недоступна – грає уривок', 'Brano intero non disponibile – suono l’anteprima', 'Canción completa no disponible: suena la muestra', '完整歌曲不可用，播放试听', 'フル再生できないため試聴を流します', 'Şarkının tamamı yok – önizleme çalıyor', 'Titre complet indisponible – lecture de l’extrait'],
     deckEmpty: ['Der Stapel ist leer', 'The deck is empty', 'Колода пуста', 'Колода порожня', 'Il mazzo è finito', 'El mazo está vacío', '牌抽完了', '山札がなくなりました', 'Deste bitti', 'La pioche est vide'],
-    allDone: ['Alle {n} Lieder sind durch. Молодцы!', 'All {n} songs played. Молодцы!', 'Все {n} песен сыграны. Молодцы!', 'Усі {n} пісень зіграно. Молодцы!', 'Tutti i {n} brani sono finiti. Молодцы!', 'Ya sonaron las {n} canciones. Молодцы!', '{n} 首歌全部播完。Молодцы!', '全{n}曲が終わりました。Молодцы!', '{n} şarkının hepsi çaldı. Молодцы!', 'Les {n} chansons sont passées. Молодцы!'],
+    allDone: ['Alle Lieder sind durch. Молодцы!', 'All songs played. Молодцы!', 'Все песни сыграны. Молодцы!', 'Усі пісні зіграно. Молодцы!', 'Tutti i brani sono finiti. Молодцы!', 'Ya sonaron todas las canciones. Молодцы!', '所有歌曲全部播完。Молодцы!', '全曲が終わりました。Молодцы!', 'Şarkıların hepsi çaldı. Молодцы!', 'Toutes les chansons sont passées. Молодцы!'],
     wins: ['{name} hat gewonnen!', '{name} wins!', 'Победитель: {name}!', 'Переможець: {name}!', 'Ha vinto {name}!', '¡Gana {name}!', '{name} 获胜！', '{name}の勝ち！', '{name} kazandı!', '{name} a gagné !'],
     winGoal: ['{goal} Lieder richtig eingeordnet. Молодец!', '{goal} songs placed correctly. Молодец!', '{goal} песен на своих местах. Молодец!', '{goal} пісень на своїх місцях. Молодец!', '{goal} brani al posto giusto. Молодец!', '{goal} canciones bien colocadas. Молодец!', '正确放置了 {goal} 首歌。Молодец!', '{goal}曲を正しく並べました。Молодец!', '{goal} şarkı doğru yerde. Молодец!', '{goal} chansons bien placées. Молодец!'],
     reshuffle: ['Neu mischen', 'Reshuffle', 'Перемешать', 'Перемішати', 'Rimescola', 'Barajar', '重新洗牌', 'シャッフル', 'Yeniden karıştır', 'Remélanger'],
@@ -192,7 +195,7 @@ window.I18n = (function () {
     ['#prRushitDesc', 'pDesc'], ['#btnBuy', 'pBuy'], ['#btnRestore', 'pRestore'],
     ['#howTitle', 'howTitle'], ['#how1', 'how1'], ['#how2', 'how2'], ['#how3', 'how3'], ['#how4', 'how4'], ['#how5', 'how5', '', 'html'], ['#btnHow', 'howTitle', '', 'aria'],
     ['#confirmModal p', 'quitQ'], ['#confirmModal small', 'quitInfo'], ['#btnQuitYes', 'quitYes'], ['#btnQuitNo', 'quitNo'],
-    ['#settingsModal h3', 'settings'], ['#lblReduced', 'reduced'], ['#lblSound', 'sound'], ['#lblLang', 'language'], ['#btnSettingsClose', 'done'],
+    ['#settingsModal h3', 'settings'], ['#lblReduced', 'reduced'], ['#lblSound', 'sound'], ['#lblFx', 'fxLevel'], ['#fxOptions [data-v="soft"]', 'fxSoft'], ['#fxOptions [data-v="normal"]', 'fxNormal'], ['#fxOptions [data-v="party"]', 'fxParty'], ['#lblLang', 'language'], ['#btnSettingsClose', 'done'],
     ['#btnPlayersBack', 'back', '', 'aria'], ['#btnHome', 'home', '', 'aria'], ['#btnSettings2', 'settings', '', 'aria']
   ];
 

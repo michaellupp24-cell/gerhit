@@ -60,7 +60,7 @@
     const esc = (t) => String(t).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     const songs = window.RUSHIT_SONGS;
     const changed = songs.filter((s) => s.changed);
-    document.getElementById('info').textContent = `${songs.length} Karten, davon ${changed.length} korrigiert. Zum Drucken: Strg+P (beidseitig nicht nötig, das ist die Vorderseite).`;
+    document.getElementById('info').textContent = `${changed.length} Karten korrigiert. Zum Drucken: Strg+P (beidseitig nicht nötig, das ist die Vorderseite).`;
     document.getElementById('grid').innerHTML = songs.map((s) => {
       const c = RUSHIT_COLORS[s.color];
       return `<div class="item${s.changed ? ' changed' : ''}"><div class="card"><div class="panel" style="--l:${c.light};--d:${c.dark}">
